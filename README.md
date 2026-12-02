@@ -13,7 +13,7 @@ I’m **Venom**. I build Telegram music bots, the media APIs behind them and the
 
 **[VenomMusic ↗](https://github.com/venombolteop/VenomMusic)** brings music to Telegram voice chats with playback controls and interactive song panels. My private **Venom Media API** handles media search and streaming.
 
-**[Hunter System ↗](https://venombolteop.github.io/venombolteop/#dungeon)** is the playable part of this profile. Enter a real-time 3D arena, dodge the Null Warden’s ground strikes and chain sword hits with rift bolts. Five developer quests, stat upgrades and a turn-based combat mode share the same hunter. Your browser remembers your run.
+**[Hunter System ↗](https://venombolteop.github.io/venombolteop/#dungeon)** is the playable part of this profile. Awaken as a night rescuer, choose from six ranked gates and recruit the echoes of fallen guardians. Scout supply caches, temper your blade and buy or use HP, mana and XP items during raids. Real-time 3D and turn-based combat share your hunter, inventory and campaign progress. Your browser remembers your run.
 
 [Browse all repositories](https://github.com/venombolteop?tab=repositories)　·　[Play the classic 2048 side quest](https://play2048.co/)
 

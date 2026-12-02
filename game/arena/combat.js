@@ -11,7 +11,7 @@ export function mountArena(root,game) {
   const direction=new Vector2(), stickInput=new Vector2(), dodgeDir=new Vector2();
   const target=new Vector3(),cameraTarget=new Vector3(),look=new Vector3();
   const keys=new Set(),moves=new Set(["KeyW","KeyS","KeyA","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"]);
-  const attacks={KeyJ:"strike",KeyK:"bolt",Space:"dodge"};
+  const attacks={KeyJ:"strike",KeyK:"bolt",KeyL:"echo",Space:"dodge"};
   let mode="ready",elapsed=0,last=0,frame=0,stickId=null,stats;
   let swing=0,cooldown=0,dash=0,dashWait=0,boltWait=0,boltLife=0,shockLife=0;
   let enemyPhase="chase",enemyTime=0,enemyDelay=.5,attackIndex=0,range=0,combo=0;
@@ -55,7 +55,7 @@ export function mountArena(root,game) {
   function poseCamera(dt){
     const narrow=camera.aspect<1.1;
     const focusX=p.x*.72+b.x*.28, focusZ=p.z*.72+b.z*.28;
-    cameraTarget.set(focusX, narrow?9:6.8, focusZ+(narrow?12:9));
+    cameraTarget.set(focusX, narrow?7.9:4.9, focusZ+(narrow?12:9.1));
     camera.position.lerp(cameraTarget,1-Math.exp(-6*dt));
     look.set(focusX,1.1,focusZ-1.2);camera.lookAt(look);
   }
@@ -82,8 +82,8 @@ export function mountArena(root,game) {
   }
   function finish(won){
     tone(won?260:130,won?660:44,.46);
-    show("ended",won?"Warden defeated":"Hunter down",won?"Reopen gate":"Try again");
-    message.textContent=won?"+150 XP · +80 gold":"Regroup and watch the attack circle.";
+    show("ended",won?stats.gate.place+" cleared":"Hunter down",won?"Replay this gate":"Try again");
+    message.textContent=won?"+"+stats.clearXP+" XP · +"+stats.gate.gold+" gold · HP and MP restored":"Regroup and watch the attack circle.";
   }
   function hitBoss(amount){
     if(!game.hitBoss(amount))return;
@@ -92,6 +92,10 @@ export function mountArena(root,game) {
   function action(name){
     if(mode!=="playing")return;
     const dx=b.x-p.x,dz=b.z-p.z,dist=Math.hypot(dx,dz);
+    if(name==="echo"){
+      const power=game.summon();
+      if(power){tone(144,480,.38);world.burst(p);world.burst(b);hitBoss(power);message.textContent=mode==="ended"?message.textContent:"Shadow echo · "+power+" damage"}
+    }
     if(name==="dodge" && dashWait<=0){
       dodgeDir.copy(direction);if(!dodgeDir.lengthSq())dodgeDir.set(-dx,-dz);
       if(!dodgeDir.lengthSq())dodgeDir.set(1,0);
@@ -99,11 +103,12 @@ export function mountArena(root,game) {
     }
     if(name==="strike" && cooldown<=0 && dash<=0){
       tone(330,72,.13,"triangle");aim(player.body,dx,dz);swing=.36;cooldown=.40;combo=(combo+1)%3;
-      if(dist<=2.95){hitBoss(9+stats.str+(combo===0?7:0));}
+      if(dist<=2.95){hitBoss(9+stats.bladeBonus+stats.str+(combo===0?7:0));}
       else message.textContent="Close the distance for a blade strike.";
     }
     if(name==="bolt" && boltWait<=0){
-      tone(190,680,.22);aim(player.body,dx,dz);boltWait=2.2;boltLife=1.3;
+      if(!game.cast()){message.textContent="Rift bolt needs 10 MP. Open the satchel for ether.";return}
+      health();tone(190,680,.22);aim(player.body,dx,dz);boltWait=2.2;boltLife=1.3;
       spell.position.copy(p);spell.position.y=1.35;spell.visible=true;
     }
   }
@@ -111,27 +116,34 @@ export function mountArena(root,game) {
     const dx=p.x-b.x,dz=p.z-b.z;
     if(enemyPhase==="chase"){
       enemyDelay-=dt;aim(boss.body,dx,dz);
-      if(dist>2.15){b.x+=dx/dist*2.45*dt;b.z+=dz/dist*2.45*dt}
+      if(dist>2.15){b.x+=dx/dist*stats.gate.speed*dt;b.z+=dz/dist*stats.gate.speed*dt}
       if(enemyDelay<=0 && (dist<3.25||enemyDelay < -2.4)){
         attackIndex++;
-        const ranged=dist>4||attackIndex%3===0;
-        target.copy(ranged?p:b);range=ranged?2.2:3.2;
-        enemyPhase="windup";enemyTime=ranged?1.1:.84;
+        const ranged=dist>4||attackIndex%3===0||stats.tier===1||stats.tier===4;
+        target.copy(ranged?p:b);range=stats.gate.radius*(ranged?.82:1);
+        enemyPhase="windup";enemyTime=stats.gate.wind+(ranged?.16:0);
         warning.position.set(target.x,.055,target.z);warning.visible=true;
-        message.textContent=ranged?"Rift forming · move out of the ring":"Warden sweep · dodge the impact";
+        message.textContent=stats.gate.skill+" · leave the marked ground";
       }
     }else if(enemyPhase==="windup"){
       enemyTime-=dt;warning.scale.setScalar(range);
+      if(stats.tier===4 && enemyTime>.45){
+        target.lerp(p,1-Math.exp(-dt*4));warning.position.set(target.x,.055,target.z);
+      }
       warning.material.opacity=.62+.34*Math.sin(elapsed*16);
       if(enemyTime<=0){
         tone(105,34,.32,"triangle");warning.visible=false;shock.position.copy(warning.position);shockLife=.38;
         shock.visible=true;world.burst(target);
+        if(stats.tier===1){b.x=target.x;b.z=target.z;clampToFloor(b)}
         if(Math.hypot(p.x-target.x,p.z-target.z)<=range && dash<=0){
           const survived=game.hitHunter(attackIndex%3===0?25:18);
           health();message.textContent="Armor struck";
           if(!survived){finish(false);return;}
         }else message.textContent="Strike evaded";
-        enemyPhase="recover";enemyTime=.67;
+        if((stats.tier===2||stats.tier===5)&&attackIndex%2===1){
+          attackIndex++;target.copy(p);range*=.80;enemyTime=.76;warning.position.set(p.x,.055,p.z);
+          warning.visible=true;message.textContent="Aftershock · keep moving";
+        }else{enemyPhase="recover";enemyTime=stats.tier===4?.38:.67}
       }
     }else{
       enemyTime-=dt;
@@ -176,14 +188,14 @@ export function mountArena(root,game) {
   const targetBolt=new Vector3();
   function start(){
     if(mode!=="paused"){
-      game.start();health();p.set(-1.7,0,4.4);b.set(1.4,0,-3);
+      game.start();health();world.configure(stats.tier,stats.gate.color);p.set(-1.7,0,4.4);b.set(1.4,0,-3);
       aim(player.body,0,-1);aim(boss.body,0,1);
       enemyPhase="chase";enemyDelay=.7;attackIndex=0;combo=0;
       swing=dash=dashWait=boltLife=boltWait=cooldown=shockLife=0;
       for(const fx of [slash,spell,shock,warning])fx.visible=false;
       message.textContent="Close in with the blade or cast a rift bolt.";
     }
-    resize();poseCamera(2);show("playing","","");
+    health();resize();poseCamera(2);show("playing","","");
     last=performance.now();canvas.focus({preventScroll:true});frame=requestAnimationFrame(step);
   }
   function steer(e){
@@ -211,6 +223,6 @@ export function mountArena(root,game) {
   find("[data-pause]").addEventListener("click",pause);
   new ResizeObserver(resize).observe(canvas);
   // Switching modes keeps combat health and rewards consistent with the RPG.
-  function leave(){pause();show("ready","The Null Warden","Start encounter")}
-  return {start,leave,pause};
+  function leave(){pause();show("ready",game.read().gate.boss,"Start encounter")}
+  return {start,leave,pause,refresh:health};
 }

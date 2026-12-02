@@ -18,8 +18,8 @@ const defaults = {
   level:1,xp:0,totalXp:0,gold:100,statPoints:0,
   stats:{str:5,agi:5,int:5,vit:5},
   hp:100,maxHp:100,mana:50,maxMana:50,potions:2,
-  quests:{},shadows:[],
-  dungeon:{active:false,cleared:false,bossHp:180,bossMaxHp:180,turn:0}
+  quests:{},shadows:[], gate:0, surveyed:[], clears:[0,0,0,0,0,0], clearXP:0, awakened:false, ether:1, seals:0, shards:0, temper:0,
+  dungeon:{active:false,cleared:false,bossHp:180,bossMaxHp:180,turn:0,echoUsed:false}
 };
 function clone(value){return JSON.parse(JSON.stringify(value));}
 function load(){
@@ -47,9 +47,19 @@ function load(){
     for (const quest of QUESTS) {
       if (saved.quests?.[quest.id] === true) restored.quests[quest.id] = true;
     }
-    if (Array.isArray(saved.shadows) && saved.shadows.some(unit => unit?.name === "IGRIS")) {
-      restored.shadows.push({name:"IGRIS", title:"ELITE KNIGHT"});
-    }
+    restored.surveyed=GATES.map((g,i)=>saved.surveyed?.[i]===true);
+    restored.dungeon.echoUsed=saved.dungeon?.echoUsed===true;
+    restored.awakened = saved.awakened === true;
+    const legacyClear = saved.dungeon?.cleared || (Array.isArray(saved.shadows)&&saved.shadows.some(s=>s?.name==="IGRIS"));
+    restored.clears = GATES.map((g,i)=>{
+      const count=saved.clears?.[i];
+      return Number.isSafeInteger(count)&&count>=0 ? count : Number(i===0 && !!legacyClear);
+    });
+    if(!GATES[restored.gate] || !GATES[restored.gate].requires.every(i=>restored.clears[i]))restored.gate=0;
+    if(!Array.isArray(saved.clears) && restored.dungeon.cleared){restored.hp=restored.maxHp;restored.mana=restored.maxMana}
+    restored.shadows=GATES.filter((g,i)=>restored.clears[i]).map(g=>({name:g.gift,title:g.rank+"-rank echo"}));
+    restored.dungeon.bossMaxHp=GATES[restored.gate].hp;
+    restored.dungeon.bossHp=Math.min(restored.dungeon.bossHp,restored.dungeon.bossMaxHp);
     return restored;
   }catch(_){return clone(defaults);}
 }
@@ -89,7 +99,7 @@ function render(){
   $("questTabCount").textContent = String(remaining).padStart(2, "0");
   $("questAvailability").textContent = remaining + " AVAILABLE";
   $("totalXp").textContent=state.totalXp;
-  renderAttributes();renderQuestLists();renderRanks();renderShadows();renderDungeon();renderInventory();
+  renderAttributes();renderQuestLists();renderRanks();renderShadows();renderDungeon();renderInventory();syncCampaign();
 }
 function renderAttributes(){
   const labels={str:"STR",agi:"AGI",int:"INT",vit:"VIT"};
@@ -134,10 +144,7 @@ function renderDungeon(){
   $("potionBtn").disabled=!d.active||state.potions<1||state.hp>=state.maxHp;
 }
 function renderInventory(){
-  $("inventoryGrid").innerHTML=
-    '<article class="item-card"><div class="item-icon">✚</div><h3>HEALTH POTION</h3><p>Restores 45 HP during a dungeon encounter.</p><span class="item-count">QUANTITY: '+state.potions+'</span><p><button class="btn btn-ghost" data-buy-potion>BUY POTION · 30 G</button></p></article>'+
-    '<article class="item-card"><div class="item-icon">✦</div><h3>MANA CORE</h3><p>Mana regenerates by 5 after each successful turn.</p><span class="item-count">'+state.mana+' / '+state.maxMana+' MP</span></article>'+
-    '<article class="item-card"><div class="item-icon">◈</div><h3>GOLD</h3><p>Dungeon reward currency. More encounters, more gold.</p><span class="item-count">BALANCE: '+state.gold+' G</span></article>';
+  $("inventoryGrid").innerHTML=supplyRows();
 }
 function completeQuest(id){
   const q=QUESTS.find(item=>item.id===id);if(!q||state.quests[id])return;
@@ -154,15 +161,15 @@ function startDungeon(){
   const d=state.dungeon;if(d.active)return;
   if(d.cleared){d.bossHp=d.bossMaxHp;d.cleared=false;}
   if(state.hp<25){state.hp=Math.min(state.maxHp,state.hp+35);toast("EMERGENCY RECOVERY · +35 HP");}
-  d.active=true;d.turn=0;logBattle("ENCOUNTER INITIALIZED. THE NULL WARDEN IS HOSTILE.");render();save(true);
+  d.active=true;d.echoUsed=false;d.turn=0;logBattle("ENCOUNTER INITIALIZED. "+currentGate().boss+" IS HOSTILE.");render();save(true);
 }
 function enemyTurn(){
   const d=state.dungeon;if(!d.active)return;
-  const base=8+Math.floor(Math.random()*10);
+  const base=8+state.gate*3+Math.floor(Math.random()*10);
   const damage=Math.max(3,base-Math.floor(state.stats.vit/3));
   state.hp=Math.max(0,state.hp-damage);
-  state.mana=Math.min(state.maxMana,state.mana+5);
-  logBattle("NULL WARDEN STRIKES FOR "+damage+" DAMAGE. +5 MP REGENERATED.");
+  state.mana=Math.max(0,Math.min(state.maxMana,state.mana+(state.gate===3?-8:5)));
+  logBattle(currentGate().boss+" STRIKES FOR "+damage+" DAMAGE.");
   if(state.hp<=0){
     d.active=false;d.bossHp=d.bossMaxHp;state.hp=Math.max(1,Math.ceil(state.maxHp*.35));
     logBattle("YOU WERE DEFEATED. RECOVERY PROTOCOL RESTORED 35% HP. BOSS RESET.");
@@ -170,11 +177,17 @@ function enemyTurn(){
   }
 }
 function winDungeon(){
-  const d=state.dungeon;d.active=false;d.cleared=true;d.bossHp=0;
-  state.gold+=80;addXP(150);
-  if(!state.shadows.some(s=>s.name==="IGRIS"))state.shadows.push({name:"IGRIS",title:"ELITE KNIGHT"});
-  logBattle("BOSS DEFEATED. +150 XP · +80 GOLD · SHADOW RECRUITED: IGRIS.");
-  toast("DUNGEON CLEARED · SHADOW ARMY EXPANDED");
+  const d=state.dungeon, g=currentGate();
+  if(!d.active)return;
+  d.active=false;d.cleared=true;d.bossHp=0;
+  state.clearXP=Math.max(g.xp,xpGoal()-state.xp);
+  addXP(state.clearXP);state.gold+=g.gold;state.shards+=2+state.gate;
+  state.hp=state.maxHp;state.mana=state.maxMana;
+  if(!state.clears[state.gate])state.shadows.push({name:g.gift,title:g.rank+"-rank echo"});
+  state.clears[state.gate]++;
+  logBattle(g.place+" cleared · +"+state.clearXP+" XP · +"+g.gold+" gold · full recovery");
+  toast("Gate cleared · level "+state.level+" · HP & MP restored");
+
 }
 function playerAttack(skill){
   const d=state.dungeon;if(!d.active||d.bossHp<=0)return;
@@ -185,7 +198,7 @@ function playerAttack(skill){
     const critical=Math.random()<Math.min(.35,state.stats.agi*.01);if(critical)damage*=2;
     logBattle("MANA STRIKE "+(critical?"CRITICAL ":"")+"DEALS "+damage+" DAMAGE.");
   }else{
-    damage=state.stats.str*2+Math.floor(Math.random()*10)+5;
+    damage=state.temper*3+state.shadows.length*2+state.stats.str*2+Math.floor(Math.random()*10)+5;
     const critical=Math.random()<Math.min(.35,state.stats.agi*.01);if(critical)damage*=2;
     logBattle("BASIC ATTACK "+(critical?"CRITICAL ":"")+"DEALS "+damage+" DAMAGE.");
   }
@@ -193,10 +206,6 @@ function playerAttack(skill){
   if(d.bossHp<=0){winDungeon();}
   else enemyTurn();
   save(true);render();
-}
-function buyPotion(){
-  if(state.gold<30){toast("NOT ENOUGH GOLD · NEED 30 G");return;}
-  state.gold-=30;state.potions+=1;save(true);render();toast("HEALTH POTION ACQUIRED");
 }
 function usePotion(){
   if(!state.dungeon.active||state.potions<1||state.hp>=state.maxHp)return;
@@ -229,7 +238,7 @@ document.addEventListener("click",event=>{
   }
   const quest=event.target.closest("[data-quest]");if(quest){completeQuest(quest.dataset.quest);return;}
   const stat=event.target.closest("[data-stat]");if(stat){allocate(stat.dataset.stat);return;}
-  const buy=event.target.closest("[data-buy-potion]");if(buy){buyPotion();return;}
+
 });
 $("startDungeonBtn").addEventListener("click",startDungeon);
 $("attackBtn").addEventListener("click",()=>playerAttack(false));
@@ -239,7 +248,7 @@ $("saveBtn").addEventListener("click",()=>save(false));
 $("resetBtn").addEventListener("click",()=>{
   if(!confirm("Reset all Hunter System progress stored in this browser? This cannot be undone."))return;
   liveArena?.leave();
-  state=clone(defaults);save(true);$("battleLog").innerHTML="<p><span>SYSTEM</span> Save data cleared. New hunter initialized.</p>";render();toast("SYSTEM RESET COMPLETE");
+  state=clone(defaults);save(true);showPrologue();$("battleLog").innerHTML="<p><span>SYSTEM</span> Save data cleared. New hunter initialized.</p>";render();toast("SYSTEM RESET COMPLETE");
 });
 let liveArena;
 let loadingArena = false;
@@ -266,7 +275,14 @@ entryButton.addEventListener("click", async () => {
     const {mountArena} = await import("./arena/combat.js");
     liveArena = mountArena(arenaRoot, {
       start: startDungeon,
-      read: () => ({...state.stats,hp:state.hp,maxHp:state.maxHp,...state.dungeon}),
+      read: () => ({...state.stats,hp:state.hp,maxHp:state.maxHp,...state.dungeon,
+        gate:currentGate(),tier:state.gate,mana:state.mana,clearXP:state.clearXP,
+        bladeBonus:state.temper*3+state.shadows.length*2}),
+      summon: spendEcho,
+      cast() {
+        if(state.mana<10)return false;
+        state.mana-=10;save(true);syncCampaign();return true;
+      },
       hitBoss(damage) {
         if (!state.dungeon.active) return false;
         state.dungeon.bossHp = Math.max(0, state.dungeon.bossHp - damage);
@@ -276,7 +292,8 @@ entryButton.addEventListener("click", async () => {
         return true;
       },
       hitHunter(damage) {
-        state.hp = Math.max(0, state.hp - Math.max(3, damage - Math.floor(state.stats.vit / 3)));
+        if(state.gate===3)state.mana=Math.max(0,state.mana-8);
+        state.hp = Math.max(0, state.hp - Math.max(3, damage + 2*state.gate - Math.floor(state.stats.vit / 3)));
         const survived = state.hp > 0;
         if (!survived) {
           state.dungeon.active = false;
@@ -300,6 +317,7 @@ entryButton.addEventListener("click", async () => {
 });
 render();
 
+wireCampaign();
 if (location.hash === "#dungeon") {
   document.querySelector(".tab[data-tab=dungeon]").click();
   $("tab-dungeon").scrollIntoView({block:"start"});

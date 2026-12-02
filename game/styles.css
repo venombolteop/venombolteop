@@ -157,3 +157,38 @@ h3, p { overflow-wrap: anywhere; }
 #arena:fullscreen { width: 100vw; height: 100dvh; border: 0; }
 @media(max-width:520px) { .arena-tools { flex-wrap: wrap; justify-content: center; max-width: 42%; } .arena-tools button { padding: 5px; font-size: 10px; } }
 #arena[data-mode=ready] .arena-hud { visibility: hidden; }
+
+.gate-map { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.gate-card { position:relative; text-align:left; min-width:0; border:1px solid var(--line); padding:0; border-radius:5px; overflow:hidden; background:#121c20; color:var(--paper); }
+.gate-card img { width:100%; height:clamp(96px,11vw,155px); object-fit:cover; object-position:50% 36%; display:block; }
+.gate-card span { display:grid; padding:9px 11px; gap:3px; }
+.gate-card small,.supply-row small,.legacy small { color:var(--muted); font:11px/1.4 var(--mono); display:block; }
+.gate-card:disabled { opacity:.63; }
+.gate-card[aria-pressed=true] { border-color:var(--accent); opacity:1; box-shadow:inset 0 -3px var(--accent); }
+.dispatch,.receipt,.camp { margin:16px 0; padding:20px; background:#142221; border:1px solid var(--line); }
+.dispatch h3,.receipt h3,.camp h2 { margin:0; font:italic 32px Georgia,serif; }
+.dispatch p,.receipt p,.camp p { max-width:80ch; line-height:1.55; }
+.receipt { border-color:var(--sea); }
+.receipt progress { width:min(320px,100%); accent-color:var(--sea); }
+.camp details { margin-top:16px; }
+#arena { background-image:linear-gradient(#17363a36,#141d1e75),var(--gate-art,url("./gate.webp")); }
+#arena[data-mode=playing] { background-image:linear-gradient(#14232755,#19282de8),url("./gate.webp"); }
+.live-resources { position:absolute; top:65px; left:12px; pointer-events:none; background:#081211c9; padding:5px 8px; color:white; font:11px var(--mono); }
+#arena:not([data-mode=playing]) .live-resources { display:none; }
+.supply-row { display:flex; gap:8px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); }
+.supply-row div { flex:1; }
+#inventoryGrid { display:grid; grid-template-columns:1fr; }
+dialog { color:var(--paper); border:1px solid #596e6b; background:#132120; padding:24px; border-radius:8px; width:min(530px,94vw); max-height:90dvh; overflow:auto; }
+dialog::backdrop { background:#050c11d9; }
+dialog h2 { margin:0; font:italic 32px Georgia,serif; } dialog form { margin-top:16px; }
+#awakening { padding:0; }
+.awakening-art { height:clamp(120px,26vh,220px); background:url("./gates/E.webp") center 33% / cover; }
+.awakening-copy { padding:20px; }
+.awakening-copy p { line-height:1.5; }
+.legacy { display:flex; gap:8px; flex-wrap:wrap; }
+@media(max-width:650px) { .gate-map { grid-template-columns:repeat(2,minmax(0,1fr)); } .gate-card span { padding:7px; } .gate-card b { font-size:13px; } .arena-buttons { flex-wrap:wrap; max-width:64%; justify-content:flex-end; } .arena-buttons button { min-height:38px; } .live-resources { top:74px; font-size:10px; } .supply-row button { padding:7px; } }
+.raid-tools,#tracks { display:flex;gap:8px;flex-wrap:wrap;margin:12px 0; }
+#tracks[hidden],button[hidden] { display:none; }
+#nextGateLive { margin-top:10px;background:#152728; }
+#arena[data-mode=playing] .arena-buttons { max-width:68%;flex-wrap:wrap;justify-content:end; }
+.legacy[hidden] { display:none; }

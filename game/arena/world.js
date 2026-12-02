@@ -1,14 +1,30 @@
 import * as T from "./three.js";
 
 const steel = (color, metalness = .55, roughness = .4) =>
-  new T.MeshStandardMaterial({color, metalness, roughness, flatShading:true});
+  new T.MeshStandardMaterial({color, metalness, roughness, flatShading:false});
+function engravedMetal(){
+  const c=document.createElement("canvas");c.width=c.height=256;
+  const ctx=c.getContext("2d");
+  ctx.fillStyle="#e4e4e1";ctx.fillRect(0,0,256,256);
+  for(let i=0;i<1200;i++){
+    const x=(i*113.37)%256,y=(i*67.71)%256;
+    ctx.strokeStyle=i%4?"#cbcdca":"#f5f4ed";ctx.lineWidth=.45;
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+2+i%9,y+1);ctx.stroke();
+  }
+  for(const y of [16,22,229,236]){
+    ctx.strokeStyle="#949b95";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(256,y);ctx.stroke();
+  }
+  const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;return tex;
+}
 const light = color => new T.MeshBasicMaterial({color});
 const iron = steel(0x384448), mantle = steel(0x18292c,.28,.78);
 const silver = steel(0xa5bebe,.76), brass = steel(0xb58b61,.6);
 const basalt = steel(0x3c4140,.32,.72), obsidian = steel(0x423b40,.5);
+const etching=engravedMetal();
+for(const mat of [iron,silver,brass,obsidian]){mat.map=etching;mat.bumpMap=etching;mat.bumpScale=.014}
 const cyan = light(0x8af6e1), ember = light(0xff7754);
 const box = new T.BoxGeometry(), gem = new T.OctahedronGeometry(1);
-const sphere = new T.SphereGeometry(1,10,8);
+const sphere = new T.SphereGeometry(1,22,16);
 const mail = new T.CylinderGeometry(.83,1,1,10);
 const cylinder = new T.CylinderGeometry(1,1,1,16);
 const cone = new T.ConeGeometry(1,1,6);
@@ -34,7 +50,13 @@ export function fighter(scene,boss) {
   const body = joint(scene,0,0,0), rig = joint(body,0,0,0);
   const armor = boss ? obsidian : iron, glow = boss ? ember : cyan;
   const size = boss ? 1.62 : 1; body.scale.setScalar(size);
-  part(rig,gem,armor,[0,1.55,0],[.45,.57,.27]);
+  part(rig,sphere,armor,[0,1.52,0],[.36,.49,.23]);
+  for(const side of [-1,1]) {
+    const plate=part(rig,sphere,boss?brass:silver,[side*.155,1.68,.12],[.208,.16,.15]);
+    plate.rotation.z=side*.17;
+    const strap=part(rig,box,mantle,[side*.18,1.64,.245],[.043,.36,.022]);strap.rotation.z=side*.41;
+  }
+  part(rig,cylinder,mantle,[0,1.945,0],[.13,.21,.13]);
   part(rig,gem,boss?brass:silver,[0,1.62,.13],[.35,.30,.20]);
   part(rig,gem,glow,[0,1.62,.30],[.07,.14,.035]);
   part(rig,box,iron,[0,1.19,0],[.47,.14,.31]);
@@ -44,7 +66,11 @@ export function fighter(scene,boss) {
   }
   part(rig,box,brass,[0,1.17,.18],[.115,.105,.045]);
   const head = joint(rig,0,2.05,0);
-  part(head,gem,armor,[0,.05,0],[.255,.34,.24]);
+  part(head,sphere,armor,[0,.055,0],[.225,.295,.223]);
+  for(const side of [-1,1]){
+    const cheek=part(head,gem,silver,[side*.148,-.035,.137],[.083,.152,.069]);
+    cheek.rotation.z=side*.25;
+  }
   part(head,box,glow,[0,.09,.195],[.26,.04,.045]);
   for(const side of [-1,1]) {
     const horn=part(head,cone,boss?brass:iron,[side*.19,.3,0],[.07,boss?.68:.24,.08]);
@@ -69,14 +95,14 @@ export function fighter(scene,boss) {
   const legs=[], arms=[];
   for(const side of [-1,1]) {
     const leg=joint(rig,side*.15,1.13,0);
-    part(leg,gem,armor,[0,-.28,0],[.17,.35,.18]);
+    part(leg,sphere,armor,[0,-.28,0],[.157,.35,.167]);
     part(leg,gem,silver,[0,-.57,.07],[.13,.14,.12]);
     part(leg,mail,armor,[0,-.79,0],[.105,.44,.13]);
     part(leg,gem,silver,[0,-.78,.09],[.082,.24,.07]);
     part(leg,box,iron,[0,-1.01,.055],[.23,.15,.32]); legs.push(leg);
     const arm=joint(rig,side*.40,1.80,0);
-    part(arm,gem,boss?brass:silver,[0,-.035,0],[.25,.22,.26]);
-    part(arm,gem,armor,[0,-.29,0],[.13,.28,.15]);
+    part(arm,sphere,boss?brass:silver,[0,-.035,0],[.24,.177,.218]);
+    part(arm,sphere,armor,[0,-.29,0],[.126,.27,.143]);
     part(arm,box,iron,[0,-.51,.06],[.17,.22,.18]);
     part(arm,sphere,brass,[0,-.66,.11],[.11,.12,.12]);
     if(side===1) {
@@ -117,6 +143,12 @@ function floorTexture() {
     image.data[i]=v*.85;image.data[i+1]=v;image.data[i+2]=v*.96;image.data[i+3]=255;
   }
   ctx.putImageData(image,0,0);
+  ctx.lineWidth=1;
+  for(let i=0;i<42;i++){
+    const x=(i*151)%512,y=(i*83)%512;
+    ctx.strokeStyle=i%2?"#78847e":"#384842";ctx.beginPath();ctx.moveTo(x,y);
+    ctx.lineTo(x+5,y+12);ctx.lineTo(x+12,y+16);ctx.lineTo(x+17,y+28);ctx.stroke();
+  }
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(4,4);return t;
 }
 function ring(parent,r,tube,mat,x,y,z) {
@@ -138,7 +170,7 @@ export function createWorld(canvas) {
   key.shadow.normalBias=.025;scene.add(key);
   const rim=new T.DirectionalLight(0x78f6ec,3.3);rim.position.set(2,5,-9);scene.add(rim);
   const texture=floorTexture();
-  const floor=part(scene,new T.CylinderGeometry(10.8,11.3,.8,64),new T.MeshStandardMaterial({map:texture,color:0x788888,metalness:.37,roughness:.57}),[0,-.42,0],[1,1,1]);
+  const floor=part(scene,new T.CylinderGeometry(10.8,11.3,.8,64),new T.MeshStandardMaterial({map:texture,color:0x788888,metalness:.32,roughness:.57,bumpMap:texture,bumpScale:.065}),[0,-.42,0],[1,1,1]);
   floor.castShadow=false;
   for(const r of [3.5,7.4,10.05,10.4]) ring(scene,r,.022,r>10?brass:iron,0,.008,0).rotation.x=Math.PI/2;
   for(let i=0;i<20;i++) {
@@ -156,6 +188,33 @@ export function createWorld(canvas) {
     part(architecture,box,iron,[x,h-1,z],[1.65,.55,1.7]);
     part(architecture,box,brass,[x,h*.48,z+.73],[.16,h*.65,.12]);
     if(i%3!==1) part(architecture,box,basalt,[x+.8,h-.65,z],[2.6,.52,1.5]).rotation.z=.08*i;
+  }
+  // Gothic ribs, recessed archivolts and a brazier gallery frame the far edge.
+  const arches=new T.TorusGeometry(1.48,.19,7,20,Math.PI);
+  const innerRib=new T.TorusGeometry(1.29,.055,6,20,Math.PI);
+  const flames=[];
+  for(let i=-3;i<=3;i++){
+    const a=i*.23, x=15*Math.sin(a),z=-15*Math.cos(a);
+    const bay=joint(scene,x,0,z);bay.rotation.y=-a;
+    part(bay,arches,basalt,[0,3.75,0],[1,1.38,1]);
+    part(bay,innerRib,brass,[0,3.72,.12],[1,1.36,1]);
+    for(const side of [-1,1]){
+      part(bay,cylinder,basalt,[side*1.43,1.84,0],[.23,3.8,.31]);
+      part(bay,box,iron,[side*1.43,.18,0],[.72,.36,.70]);
+      part(bay,box,brass,[side*1.43,3.62,0],[.59,.16,.61]);
+    }
+    if(i%2===0){
+      part(bay,cylinder,iron,[0,1.46,.58],[.22,2.9,.22]);
+      part(bay,mail,brass,[0,2.96,.58],[.50,.35,.50]);
+      const fire=part(bay,gem,ember,[0,3.38,.58],[.22,.48,.20]);
+      fire.castShadow=false;flames.push(fire);
+    }
+    // Fold each static bay into the same material batches as the towers.
+    bay.updateMatrix();
+    for(const child of [...bay.children]){
+      if(flames.includes(child))continue;
+      child.applyMatrix4(bay.matrix);architecture.add(child);
+    }
   }
   // Batch stonework by material so the colonnade casts shadows in a few draws.
   for(const material of [basalt,iron,brass]){
@@ -188,6 +247,45 @@ export function createWorld(canvas) {
   const dust=new T.Points(dustGeo,new T.PointsMaterial({color:0xaccdc2,size:.042,transparent:true,opacity:.62,depthWrite:false}));
   scene.add(dust);
   const player=fighter(scene,false),boss=fighter(scene,true);
+  // Gate regalia remain attached to the animated skeleton.
+  const regalia=Array.from({length:6},()=>joint(boss.rig,0,0,0));
+  for(const side of [-1,1]){
+    const antler=joint(regalia[1],side*.16,2.32,0);
+    antler.rotation.z=-side*.5;
+    for(let i=0;i<4;i++){
+      const tine=part(antler,cone,silver,[side*i*.085,i*.14,0],[.065,.44,.055]);
+      tine.rotation.z=side*(i%2?-.6:.27);
+    }
+    const wing=part(regalia[3],sphere,steel(0x725489,.32,.43),[side*.69,1.77,-.24],[.38,.76,.065]);
+    wing.rotation.z=-side*.72;
+    const lower=part(regalia[3],gem,silver,[side*.57,1.14,-.30],[.27,.42,.04]);lower.rotation.z=side*.6;
+    const pauldron=part(regalia[2],gem,obsidian,[side*.48,1.9,0],[.38,.39,.34]);
+    pauldron.rotation.z=side*.34;
+    part(regalia[2],box,ember,[side*.50,1.94,.28],[.15,.035,.03]);
+  }
+  ring(regalia[0],.36,.047,brass,0,2.28,-.13);
+  ring(regalia[4],.65,.06,brass,0,2.16,-.34);
+  for(let i=0;i<11;i++){
+    const a=i*Math.PI*2/11;
+    part(regalia[4],gem,brass,[.79*Math.cos(a),2.16+.79*Math.sin(a),-.34],[.055,.13,.055]).rotation.z=a-Math.PI/2;
+    part(regalia[5],cone,obsidian,[.32*Math.cos(a),2.43,.28*Math.sin(a)],[.075,.44+(i%3)*.1,.075]);
+  }
+  const rifts=joint(scene,0,0,0), crystals=[];
+  for(let i=0;i<18;i++){
+    const a=(i-8.5)*.16, m=part(rifts,gem,silver,[12*Math.sin(a),.7,-12*Math.cos(a)],[.36,1.1+(i%4)*.6,.5]);
+    m.rotation.z=.22*Math.sin(i);crystals.push(m);
+  }
+  let themed=-1;
+  function configure(tier,color){
+    if(themed===tier)return;themed=tier;
+    regalia.forEach((group,i)=>group.visible=i===tier);
+    rim.color.set(color);ember.color.set(color);
+    floor.material.color.set(["#82938b","#a4c9da","#8d6856","#897989","#c6ab7c","#63586b"][tier]);
+    scene.fog.color.set(["#273b3e","#8297a7","#613a2a","#473752","#9a8464","#352638"][tier]);
+    boss.body.scale.set(1.48+tier*.065,1.57+tier*.075,1.48+tier*.065);
+    crystals.forEach((m,i)=>{m.visible=tier!==0 && (tier!==4||i%2===0);m.rotation.x=tier*.10;m.scale.x=tier===2?.8:.36});
+    warning.material.color.set(color);dust.material.color.set(color);
+  }
   const warning=part(scene,new T.RingGeometry(.93,1,64),new T.MeshBasicMaterial({color:0xff593e,side:T.DoubleSide,transparent:true,opacity:.9,depthWrite:false}),[0,.045,0],[1,1,1]);
   warning.rotation.x=-Math.PI/2;
   const slash=part(scene,new T.TorusGeometry(1.16,.065,5,30,2.96),cyan,[0,1,0],[1,1,1]);
@@ -208,11 +306,12 @@ export function createWorld(canvas) {
     }
   }
   function animate(t,dt){
+    flames.forEach((f,i)=>{f.scale.y=.48+.08*Math.sin(t*4+i);f.rotation.y=t*.6+i});
     dust.position.y=.23*Math.sin(t*.40);gate.rotation.z=-.35+Math.sin(t*.22)*.06;
     shards.forEach((s,i)=>{s.rotation.y=t*.3+i;s.position.z=.4*Math.sin(t+i)});
     for(const s of sparks) if(s.life>0){
       s.life-=dt;s.v.y-=8*dt;s.mesh.position.addScaledVector(s.v,dt);s.mesh.visible=s.life>0;
     }
   }
-  return {renderer,scene,camera,player,boss,warning,slash,spell,shock,burst,animate};
+  return {configure,renderer,scene,camera,player,boss,warning,slash,spell,shock,burst,animate};
 }

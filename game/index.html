@@ -20,9 +20,9 @@
       <div class="hero-copy">
         <p class="eyebrow">VENOM / BROWSER RPG</p>
         <h1>Hunter<br><em>System.</em></h1>
-        <p class="hero-sub">Beyond the gate waits the Null Warden. Claim quests, shape your hunter and break its guard.</p>
+        <p class="hero-sub">Six gates have opened over the sleeping city. Take a field kit, follow the missing rescue crews and find the source of the midnight bells.</p>
         <div class="hero-actions">
-          <button class="btn btn-primary" data-tab="dungeon">Play 3D dungeon <span aria-hidden="true">↗</span></button>
+          <button class="btn btn-primary" data-tab="dungeon">Choose a gate <span aria-hidden="true">↗</span></button>
           <button class="btn btn-ghost" data-tab="quests">Quest board</button>
         </div>
       </div>
@@ -37,6 +37,8 @@
     </nav>
 
     <section class="tab-view active" id="tab-overview">
+      <article class="panel camp"><p class="eyebrow">HUNTER CAMP</p><h2>Echo forge</h2><p>Salvage shards from raids. Each temper adds three damage to your blade in both combat modes.</p><p id="forgeInfo"></p><button class="btn btn-primary" id="forgeBtn">Temper blade</button>
+        <details><summary>Field journal</summary><button id="readPrologue" class="text-btn">Read the prologue</button><div id="journal"></div></details></article>
       <div class="overview-grid">
         <article class="panel">
           <div class="section-head"><div><p class="eyebrow">ACTIVE DIRECTIVE</p><h2>QUEST PROTOCOL</h2></div><span class="tag">SELF-REPORTED</span></div>
@@ -47,7 +49,7 @@
         <article class="panel">
           <div class="section-head"><div><p class="eyebrow">SHADOW ARCHIVE</p><h2>YOUR LEGION</h2></div><span class="tag">SUMMONED UNITS</span></div>
           <div id="overviewShadows" class="shadow-list"></div>
-          <p class="hint">Defeat dungeon bosses to recruit shadow soldiers.</p>
+          <p class="hint">Each recruited echo adds two blade damage. Call the legion once per raid for a stronger strike.</p>
         </article>
       </div>
       <article class="panel milestone-panel">
@@ -66,7 +68,11 @@
 
     <section class="tab-view" id="tab-dungeon" hidden>
       <article class="panel dungeon-panel">
-        <div class="section-head"><div><p class="eyebrow">GATE DETECTED</p><h2>THE ABYSSAL DUNGEON</h2></div><span id="dungeonStatus" class="status-chip"><i></i> GATE OPEN</span></div>
+        <div class="section-head"><div><p class="eyebrow">GATE DETECTED</p><h2>Gate registry</h2></div><span id="dungeonStatus" class="status-chip"><i></i> GATE OPEN</span></div>
+        <div id="gateMap" class="gate-map" aria-label="Select a dungeon"></div>
+        <article class="dispatch"><p class="eyebrow">FIELD DISPATCH</p><h3 id="gateName"></h3><p id="briefing"></p></article>
+        <article id="receipt" class="receipt" hidden aria-live="polite"><p class="eyebrow">RAID SETTLEMENT</p><h3 id="receiptTitle"></h3><progress max="1" value="1" aria-label="Level XP completed"></progress><p id="receiptStats"></p><p id="receiptBody"></p><button class="btn btn-primary" id="gateReturn">Choose the next gate</button></article>
+        <div class="raid-tools"><button class="btn" id="scoutBtn">Scout this gate</button><button class="btn" data-pack>Supplies</button><button class="text-btn" id="withdraw" hidden>Withdraw</button></div>
         <div class="mode-switch" aria-label="Combat mode">
           <button id="realMode" aria-pressed="true">Real-time 3D</button>
           <button id="classicMode" aria-pressed="false">Turn-based</button>
@@ -74,17 +80,17 @@
         <div id="arena" data-mode="ready">
           <canvas tabindex="0" aria-label="3D dungeon arena. Move with WASD, strike with J, cast with K and dodge with Space."></canvas>
           <div class="arena-hud"><label>Hunter <span data-vital="hunter"></span><progress data-health="hunter" value="1" max="1"></progress></label>
-            <div class="arena-tools"><button type="button" data-pause disabled>Pause</button><button type="button" data-sound aria-pressed="false">Sound off</button><button type="button" data-expand>Expand</button></div><label>Null Warden <span data-vital="warden"></span><progress data-health="warden" value="1" max="1"></progress></label></div>
-          <div class="arena-overlay"><p class="eyebrow">THE ABYSSAL DUNGEON</p><h3 class="arena-title">The Null Warden</h3><button class="btn btn-primary" data-begin>Start encounter</button></div>
+            <div class="arena-tools"><button type="button" data-pause disabled>Pause</button><button type="button" data-sound aria-pressed="false">Sound off</button><button type="button" data-expand>Expand</button></div><label><b id="enemyLabel">Bellkeeper</b> <span data-vital="warden"></span><progress data-health="warden" value="1" max="1"></progress></label></div>
+          <output id="liveResources" class="live-resources"></output><div class="arena-overlay"><p class="eyebrow">GATE ENCOUNTER</p><h3 class="arena-title">Bellkeeper</h3><button class="btn btn-primary" data-begin>Start encounter</button><button class="btn" id="nextGateLive" hidden>Gate registry</button></div>
           <div class="arena-input" hidden><div class="arena-stick" aria-label="Movement joystick"><i></i></div>
-            <div class="arena-buttons"><button data-action="bolt">Rift bolt</button><button data-action="dodge">Dodge</button><button data-action="strike">Strike</button></div></div>
+            <div class="arena-buttons"><button data-pack>Satchel</button><button data-action="echo">Echo</button><button data-action="bolt">Rift bolt</button><button data-action="dodge">Dodge</button><button data-action="strike">Strike</button></div></div>
         </div>
         <p class="arena-message" aria-live="polite"></p>
-        <p class="arena-help">WASD or arrows to move · J to strike · K for rift bolt · Space to dodge · Esc to pause. On touchscreens, use the joystick and action buttons.</p>
+        <p class="arena-help">WASD or arrows to move · J to strike · K for rift bolt (10 MP) · L to call your echo once per raid · Space to dodge · Esc to pause. On touchscreens, use the joystick and action buttons.</p>
         <div id="tactical" hidden>
         <div class="dungeon-scene">
           <div class="gate-rings"><div></div><div></div><div></div><span>GATE<br>01</span></div>
-          <div class="boss-info"><p class="eyebrow">DUNGEON BOSS // ELITE</p><h3 id="bossName">THE NULL WARDEN</h3><p>A guardian forged from corrupted code. Prepare your build before engaging.</p><div class="boss-hp-label"><span>BOSS HP</span><b id="bossHpText">180 / 180</b></div><div class="hp-track"><div id="bossHpBar" class="hp-fill"></div></div></div>
+          <div class="boss-info"><p class="eyebrow">DUNGEON BOSS // ELITE</p><h3 id="bossName">BELLKEEPER</h3><p id="bossLore">Follow the missing rescue crews into the foundry.</p><div class="boss-hp-label"><span>BOSS HP</span><b id="bossHpText">180 / 180</b></div><div class="hp-track"><div id="bossHpBar" class="hp-fill"></div></div></div>
         </div>
         <div class="combat-grid">
           <div class="combat-stat"><span>YOUR HP</span><b id="hpText">100 / 100</b><div class="hp-track"><div id="hpBar" class="hp-fill player-hp"></div></div></div>
@@ -93,7 +99,8 @@
         <div class="combat-actions">
           <button id="attackBtn" class="btn btn-primary">⚔ BASIC ATTACK</button>
           <button id="skillBtn" class="btn btn-secondary">✦ MANA STRIKE <small>15 MP</small></button>
-          <button id="potionBtn" class="btn btn-ghost">＋ USE POTION <small id="potionCount">2 LEFT</small></button>
+          <button class="btn" data-pack>Field satchel / shop</button>
+          <button id="shadowBtn" class="btn">Call echo</button><button id="potionBtn" class="btn btn-ghost">＋ USE POTION <small id="potionCount">2 LEFT</small></button>
         </div>
         <div class="battle-log" id="battleLog" aria-live="polite"><p><span>SYSTEM</span> Gate is stable. Enter when ready.</p></div>
         <div class="dungeon-footer"><button id="startDungeonBtn" class="text-btn">INITIALIZE ENCOUNTER →</button><span id="dungeonReward">CLEAR REWARD: 150 XP · 80 GOLD · SHADOW UNIT</span></div>
@@ -134,6 +141,10 @@
     </footer>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="survey"><p class="eyebrow">RECONNAISSANCE</p><h2>Find the scout’s cache</h2><p>Memorize the trail. Then follow the marks in order.</p><p id="trail"></p><button class="btn btn-primary" id="trace">Follow the trail</button><div id="tracks"></div><form method="dialog"><button class="text-btn">Return to camp</button></form></dialog>
+  <dialog id="satchel"><h2>Field satchel</h2><p id="purse"></p><div id="supplies"></div><form method="dialog"><button class="btn btn-primary">Back to encounter</button></form></dialog>
+  <dialog id="awakening"><div class="awakening-art"></div><div class="awakening-copy"><p class="eyebrow">PROLOGUE · THE SIXTH BELL</p><h2>The lift below the river</h2><p>Your first shift with the night rescue crew was supposed to end at dawn. At 03:17 the flooded district rings six times. The brass lift comes back empty, carrying a wet scarf and a map drawn in soot.</p><p>The dispatcher slides two kits across the desk. “Pick one. I’ll keep the cable running.”</p><div class="legacy"><button class="btn" data-legacy="medic"><b>Take the medic’s bag</b><small>2 extra tonics · 1 ether flask</small></button><button class="btn" data-legacy="scout"><b>Take the scout’s blade</b><small>+2 strength · +1 agility</small></button></div><form method="dialog" id="closePrologue" hidden><button class="btn">Back to camp</button></form></div></dialog>
+  <script src="./campaign.js"></script>
   <script src="./game.js"></script>
 </body>
 </html>
