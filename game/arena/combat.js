@@ -23,7 +23,7 @@ export function mountArena(root,game) {
     impactTime=.85;
     feedback.classList.add("visible");
   }
-  let heldStrike=false;
+  let heldStrike=false, timedDodge=false;
   let audioContext, soundOn=false;
   function tone(from,to,duration,wave="sine"){
     if(!soundOn||audioContext?.state!=="running")return;
@@ -124,6 +124,7 @@ export function mountArena(root,game) {
     if(name==="dodge" && dashWait<=0){
       dodgeDir.copy(direction);if(!dodgeDir.lengthSq())dodgeDir.set(-dx,-dz);
       if(!dodgeDir.lengthSq())dodgeDir.set(1,0);
+      timedDodge=enemyPhase==="windup" && enemyTime<=.28 && Math.hypot(p.x-target.x,p.z-target.z)<=range;
       if(!reduceMotion)world.afterimage();
       tone(190,55,.16,"triangle");dodgeDir.normalize();dash=.28;dashWait=.95;
     }
@@ -171,10 +172,11 @@ export function mountArena(root,game) {
           const survived=game.hitHunter(attackIndex%3===0?25:18);
           health();message.textContent="Armor struck";
           if(!survived){finish(false);return;}
-        }else if(dash>0 && Math.hypot(p.x-target.x,p.z-target.z)<=range){
+        }else if(timedDodge || (dash>0 && Math.hypot(p.x-target.x,p.z-target.z)<=range)){
           counterTime=2;impact("Perfect dodge · counter ready");
           message.textContent="Strike within two seconds for a Veil counter.";
         }else message.textContent="Strike evaded";
+        timedDodge=false;
         if((stats.tier===2||stats.tier===5)&&attackIndex%2===1){
           attackIndex++;target.copy(p);range*=.80;enemyTime=.76;warning.position.set(p.x,.055,p.z);
           warning.visible=true;message.textContent="Aftershock · keep moving";
@@ -239,7 +241,7 @@ export function mountArena(root,game) {
       game.start();health();world.configure(stats.tier,stats.gate.color);p.set(-1.7,0,4.4);b.set(1.4,0,-3);
       aim(player.body,0,-1);aim(boss.body,0,1);
       enemyPhase="chase";enemyDelay=.7;attackIndex=0;combo=0;
-      chainTime=counterTime=impactTime=hitStop=0;feedback.classList.remove("visible");
+      timedDodge=false;chainTime=counterTime=impactTime=hitStop=0;feedback.classList.remove("visible");
       swing=dash=dashWait=boltLife=boltWait=cooldown=shockLife=0;
       for(const fx of [slash,spell,shock,warning])fx.visible=false;
       message.textContent="Close in with the blade or cast a rift bolt.";
