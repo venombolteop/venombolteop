@@ -19,23 +19,29 @@ concurrency:
 
 permissions:
   contents: write
-  administration: read
 
 jobs:
   update-counter:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
     steps:
+      - name: Report counter setup
+        if: env.GH_TOKEN == ''
+        run: echo "::notice::Set TRAFFIC_TOKEN to enable repository traffic collection."
+
       - name: Checkout repo
         uses: actions/checkout@v4
 
       - name: Fetch repository traffic data and update counter
+        if: env.GH_TOKEN != ''
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
           bash .github/scripts/update_counter.sh
 
       - name: Commit changes
+        if: env.GH_TOKEN != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

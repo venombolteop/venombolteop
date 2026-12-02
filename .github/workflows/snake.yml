@@ -21,7 +21,7 @@ jobs:
       - name: Generate snake animation SVG
         uses: Platane/snk@v3
         with:
-          github_user_name: Venombolteop
+          github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark

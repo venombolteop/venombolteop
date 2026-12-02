@@ -26,7 +26,31 @@ function load(){
   try{
     const saved=JSON.parse(localStorage.getItem(KEY));
     if(!saved)return clone(defaults);
-    return {...clone(defaults),...saved,stats:{...defaults.stats,...(saved.stats||{})},quests:saved.quests||{},shadows:saved.shadows||[],dungeon:{...defaults.dungeon,...(saved.dungeon||{})}};
+    const restored = clone(defaults);
+    function restoreNumbers(target, source) {
+      for (const key of Object.keys(target)) {
+        if (typeof target[key] !== "number") continue;
+        const value = source?.[key];
+        if (!Number.isSafeInteger(value) || value < 0) continue;
+        target[key] = value;
+      }
+    }
+    restoreNumbers(restored, saved);
+    restoreNumbers(restored.stats, saved.stats);
+    restoreNumbers(restored.dungeon, saved.dungeon);
+    if (!restored.level || !restored.maxHp || !restored.maxMana || !restored.dungeon.bossMaxHp) return clone(defaults);
+    restored.hp = Math.min(restored.hp, restored.maxHp);
+    restored.mana = Math.min(restored.mana, restored.maxMana);
+    restored.xp = Math.min(restored.xp, 99 + (restored.level - 1) * 50);
+    restored.dungeon.active = saved.dungeon?.active === true && restored.dungeon.bossHp > 0;
+    restored.dungeon.cleared = saved.dungeon?.cleared === true && !restored.dungeon.active;
+    for (const quest of QUESTS) {
+      if (saved.quests?.[quest.id] === true) restored.quests[quest.id] = true;
+    }
+    if (Array.isArray(saved.shadows) && saved.shadows.some(unit => unit?.name === "IGRIS")) {
+      restored.shadows.push({name:"IGRIS", title:"ELITE KNIGHT"});
+    }
+    return restored;
   }catch(_){return clone(defaults);}
 }
 let state=load();
@@ -61,7 +85,9 @@ function render(){
   $("rankBadge").textContent=r.letter;$("rankName").textContent=r.name+" HUNTER";
   $("goldValue").textContent=state.gold;$("pointsValue").textContent=state.statPoints;
   $("questValue").textContent=Object.values(state.quests).filter(Boolean).length;
-  $("questTabCount").textContent=String(QUESTS.length).padStart(2,"0");
+  const remaining = QUESTS.filter(quest => !state.quests[quest.id]).length;
+  $("questTabCount").textContent = String(remaining).padStart(2, "0");
+  $("questAvailability").textContent = remaining + " AVAILABLE";
   $("totalXp").textContent=state.totalXp;
   renderAttributes();renderQuestLists();renderRanks();renderShadows();renderDungeon();renderInventory();
 }
@@ -179,7 +205,27 @@ function usePotion(){
 }
 document.addEventListener("click",event=>{
   const tab=event.target.closest("[data-tab]");
-  if(tab){const name=tab.dataset.tab;document.querySelectorAll(".tab").forEach(el=>el.classList.toggle("active",el.dataset.tab===name));document.querySelectorAll(".tab-view").forEach(el=>{const active=el.id==="tab-"+name;el.classList.toggle("active",active);el.hidden=!active;});return;}
+  if (tab) {
+    const name = tab.dataset.tab;
+    const view = $("tab-" + name);
+    if (!view) return;
+    document.querySelectorAll(".tab").forEach(button => {
+      const selected = button.dataset.tab === name;
+      button.classList.toggle("active", selected);
+      if (selected) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+    });
+    document.querySelectorAll(".tab-view").forEach(panel => {
+      panel.classList.toggle("active", panel === view);
+      panel.hidden = panel !== view;
+    });
+    if (!tab.classList.contains("tab")) {
+      view.tabIndex = -1;
+      view.focus({preventScroll:true});
+      view.scrollIntoView({block:"start"});
+    }
+    return;
+  }
   const quest=event.target.closest("[data-quest]");if(quest){completeQuest(quest.dataset.quest);return;}
   const stat=event.target.closest("[data-stat]");if(stat){allocate(stat.dataset.stat);return;}
   const buy=event.target.closest("[data-buy-potion]");if(buy){buyPotion();return;}
@@ -191,6 +237,6 @@ $("potionBtn").addEventListener("click",usePotion);
 $("saveBtn").addEventListener("click",()=>save(false));
 $("resetBtn").addEventListener("click",()=>{
   if(!confirm("Reset all Hunter System progress stored in this browser? This cannot be undone."))return;
-  state=clone(defaults);localStorage.removeItem(KEY);$("battleLog").innerHTML="<p><span>SYSTEM</span> Save data cleared. New hunter initialized.</p>";render();toast("SYSTEM RESET COMPLETE");
+  state=clone(defaults);save(true);$("battleLog").innerHTML="<p><span>SYSTEM</span> Save data cleared. New hunter initialized.</p>";render();toast("SYSTEM RESET COMPLETE");
 });
 render();

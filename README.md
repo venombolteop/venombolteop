@@ -1,77 +1,43 @@
-<div align="center">
+<img src="game/shadow-atlas.svg" width="100%" alt="VENOM • Shadow Atlas • Backend systems and media infrastructure">
 
-<img src="assets/monarch-hero.svg" width="100%" alt="VENOM — Shadow Monarch profile banner"/>
+# VENOM · Backend engineer
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=18&duration=2600&pause=650&color=58C7FF&center=true&vCenter=true&width=850&height=42&lines=BACKEND+%26+API+DEVELOPER;PROXY+ROUTING+%2F+SERVER+ARCHITECTURE;ARISE.+BUILD.+DEPLOY." alt="Typing introduction"/>
+I build Telegram music bots, media APIs and the VPS infrastructure that keeps them running. My current focus is playback reliability, proxy routing and deployment automation.
 
-<img src="https://visitor-badge.laobi.icu/badge?page_id=venombolteop.profile&left_color=090B16&right_color=167CB1&left_text=PROFILE+VIEWS" alt="Profile views"/>
-<img src="https://img.shields.io/badge/REPOSITORY%20VIEWS-0-167CB1?style=flat&logo=github&labelColor=090B16" alt="Repository views"/> <!-- VISITOR_COUNT_BADGE -->
-<img src="https://img.shields.io/github/followers/Venombolteop?style=flat&logo=github&label=FOLLOWERS&color=58C7FF&labelColor=090B16" alt="Followers"/>
-<img src="https://img.shields.io/github/stars/venombolteop?style=flat&logo=github&label=STARS&color=167CB1&labelColor=090B16" alt="Stars"/>
-<img src="https://img.shields.io/github/last-commit/venombolteop/venombolteop?style=flat&logo=githubactions&label=LAST%20UPDATE&color=58C7FF&labelColor=090B16" alt="Last update"/>
+**[Play Hunter System ↗](https://venombolteop.github.io/venombolteop/)**　·　[Explore VenomMusic](https://github.com/venombolteop/VenomMusic)　·　[Fork this profile](https://github.com/venombolteop/venombolteop/fork)
 
-<img src="assets/player-system.svg" width="100%" alt="VENOM Hunter System player status panel"/>
+## Field guide
 
-[![ENTER THE HUNTER SYSTEM](https://img.shields.io/badge/▶_ENTER_THE_HUNTER_SYSTEM-PLAYABLE_RPG-167CB1?style=for-the-badge&labelColor=080E16)](https://venombolteop.github.io/venombolteop/)
+| Project | Inside |
+| --- | --- |
+| [Hunter System](https://venombolteop.github.io/venombolteop/) | A browser RPG. Claim developer quests, build your attributes and fight the Null Warden. Your hunter carries over between visits on the same browser. |
+| [VenomMusic](https://github.com/venombolteop/VenomMusic) | A Telegram music bot with in-chat playback controls and interactive song panels. |
+| Venom Media API · private | Media search and streaming services behind my bots. |
+| [Repository archive](https://github.com/venombolteop?tab=repositories) | More experiments in backend engineering and infrastructure. |
 
-</div>
+### Make it yours
 
----
-
-## 01 / HUNTER DOSSIER
-
-<img src="assets/monarch-dossier.svg" width="100%" alt="Shadow Monarch hunter identity card"/>
-
-# VENOM
-
-**Backend Engineer · API Architect**
-
-I build backend systems, APIs and infrastructure designed to stay online. My work revolves around reliable services, proxy routing, server optimization and practical automation.
-
-- **Current quest:** API development and proxy route optimization
-- **Guild:** Backend systems, server engineering and open source
-- **Learning:** Deployment patterns and server-side architecture
-- **Ask me about:** VPS, REST APIs, proxy networks and automation
-- **Passive skill:** Production-ready code — hosting is already handled.
-
-## 01-A / SYSTEM QUEST REGISTER
+1. [Fork the repository](https://github.com/venombolteop/venombolteop/fork). For a profile README, name the public fork after your GitHub username.
+2. Edit the introduction, project and contact links in `README.md`. Replace the original account in badge URLs and set the play links to your own Pages address.
+3. Try the RPG locally with `python3 -m http.server 8000 --directory game`, then open [localhost:8000](http://localhost:8000). To publish it, select **GitHub Actions** under **Settings → Pages** and run **Deploy Hunter System Game**.
 
 <details>
-<summary><b>▸ OPEN QUEST DETAILS — developer progression objectives</b></summary>
+<summary><strong>Hunter dossier &amp; quest register</strong></summary>
 
-| Quest | Objective | Destination |
-|---|---|---|
-| **API GATE** | Build and maintain reliable API services | [Venom Media API](https://github.com/venombolteop/venom-media-api) |
-| **MUSIC DUNGEON** | Improve playback, automation and bot UX | [VenomMusic](https://github.com/venombolteop/VenomMusic) |
-| **OPEN-SOURCE RAID** | Explore repositories, fix issues and ship improvements | [Repository archive](https://github.com/venombolteop?tab=repositories) |
+<img src="assets/player-system.svg" width="100%" alt="Player status panel">
+<img src="assets/monarch-dossier.svg" width="100%" alt="Hunter identity card">
 
-These are profile quest labels, not verified activity metrics. The playable game has its own local progression and rewards.
+I’m learning deployment patterns and server-side architecture. Ask me about VPS hosting, REST APIs, proxy networks or automation.
+
+| Quest | Objective |
+| --- | --- |
+| API Gate | Build and maintain reliable media services. |
+| Music Dungeon | Improve Telegram playback and chat controls. |
+| Open-source Raid | Review repositories, fix issues and ship improvements. |
 
 </details>
 
----
-
-## 02 / ACTIVE QUEST — FEATURED PROJECT
-
-<div align="center">
-
-<a href="https://github.com/venombolteop/VenomMusic"><img src="https://github-readme-stats.vercel.app/api/pin/?username=venombolteop&repo=VenomMusic&theme=transparent&hide_border=true&title_color=DCEEFF&icon_color=58C7FF&text_color=C7C9DA&bg_color=090B16" alt="VenomMusic repository card"/></a>
-
-**[VENOM MUSIC](https://github.com/venombolteop/VenomMusic)**
-
-Telegram music bot · Playback controls · Interactive panels · Chat-first UX
-
-[Explore all repositories](https://github.com/venombolteop?tab=repositories)
-
-</div>
-
----
-
-## 03 / SYSTEM TERMINAL — DEPLOYMENT LOG
-
-<img src="assets/terminal.svg" width="100%" alt="Animated terminal"/>
-
-### Guild network
+## Guild network
 
 - [Telegram channel — @TomatoFist](https://t.me/TomatoFist)
 - [Telegram group — @Venom_chatting](https://t.me/Venom_chatting)
@@ -87,7 +53,7 @@ Telegram music bot · Playback controls · Interactive panels · Chat-first UX
 
 ---
 
-## 04 / THE SHADOW ARSENAL
+## Technology inventory
 
 <img src="assets/arsenal-board.svg" width="100%" alt="Custom technology arsenal dashboard"/>
 
@@ -134,7 +100,18 @@ Telegram music bot · Playback controls · Interactive panels · Chat-first UX
 
 ---
 
-## 05 / HUNTER STATUS — GITHUB ANALYTICS
+## GitHub activity
+
+<img src="https://visitor-badge.laobi.icu/badge?page_id=venombolteop.profile&left_color=090B16&right_color=167CB1&left_text=PROFILE+VIEWS" alt="Profile views"/>
+<img src="https://img.shields.io/badge/REPOSITORY%20VIEWS-0-167CB1?style=flat&logo=github&labelColor=090B16" alt="Repository views"/> <!-- VISITOR_COUNT_BADGE -->
+<img src="https://img.shields.io/github/followers/Venombolteop?style=flat&logo=github&label=FOLLOWERS&color=58C7FF&labelColor=090B16" alt="Followers"/>
+<img src="https://img.shields.io/github/stars/venombolteop?style=flat&logo=github&label=STARS&color=167CB1&labelColor=090B16" alt="Stars"/>
+<img src="https://img.shields.io/github/last-commit/venombolteop/venombolteop?style=flat&logo=githubactions&label=LAST%20UPDATE&color=58C7FF&labelColor=090B16" alt="Last update"/>
+
+
+<details>
+<summary><strong>Statistics, languages, streaks &amp; activity cards</strong></summary>
+
 
 <img src="assets/status-board.svg" width="100%" alt="Hunter status dashboard"/>
 
@@ -155,19 +132,21 @@ Telegram music bot · Playback controls · Interactive panels · Chat-first UX
 
 ---
 
-## 06 / AWAKENING METRICS
+</details>
+
+### Generated metrics
 
 <img src="assets/metrics.svg" width="100%" alt="GitHub Metrics — generated by GitHub Actions"/>
 
 ---
 
-## 07 / MANA CORE — 3D CONTRIBUTION REALM
+### Contribution landscape
 
-<img src="https://raw.githubusercontent.com/venombolteop/venombolteop/main/profile-3d-contrib/profile-night-view.svg" width="100%" alt="3D contribution graph"/>
+<img src="profile-3d-contrib/profile-night-view.svg" width="100%" alt="3D contribution graph"/>
 
 ---
 
-## 08 / SHADOW ARMY — CONTRIBUTION SNAKE
+### Contribution snake
 
 <!--START_SECTION:snake-->
 <img src="https://raw.githubusercontent.com/venombolteop/venombolteop/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Animated dark-mode contribution snake"/>
@@ -175,7 +154,12 @@ Telegram music bot · Playback controls · Interactive panels · Chat-first UX
 
 ---
 
-## 09 / GUILD TAVERN — RANDOM DEVELOPER JOKE
+<details>
+<summary><strong>Guild tavern · terminal, developer joke &amp; quote</strong></summary>
+
+<img src="assets/terminal.svg" width="100%" alt="Animated deployment terminal">
+
+### Developer joke
 
 <div align="center">
 
@@ -185,7 +169,7 @@ Telegram music bot · Playback controls · Interactive panels · Chat-first UX
 
 ---
 
-## 10 / MONARCH'S DOCTRINE — RANDOM DEVELOPER QUOTE
+### Developer quote
 
 <div align="center">
 
@@ -195,7 +179,9 @@ Telegram music bot · Playback controls · Interactive panels · Chat-first UX
 
 ---
 
-## 11 / HUNTER SYSTEM — PLAYABLE RPG
+</details>
+
+## Arcade
 
 <div align="center">
 
@@ -216,7 +202,7 @@ The original quick-play game is preserved as a bonus arcade link: [Play 2048](ht
 
 ---
 
-## 12 / SUPPORT THE GUILD
+## Support
 
 <div align="center">
 
@@ -237,11 +223,13 @@ This profile uses GitHub Actions to refresh generated visualisations and reposit
 - **[snake.yml](.github/workflows/snake.yml)** — generates the contribution snake and publishes it to the `output` branch; every 6 hours and on manual trigger.
 - **[deploy-hunter-game.yml](.github/workflows/deploy-hunter-game.yml)** — publishes the standalone RPG from `game/` to GitHub Pages whenever game files change on `main`.
 
+The repository traffic counter requires a fine-grained token with repository Administration read access saved as `TRAFFIC_TOKEN`. Without it the counter keeps its last recorded value.
+
 The profile-view badge is provided by [visitor-badge.laobi.icu](https://visitor-badge.laobi.icu). External counters may be affected by caching and image requests.
 
 The hero, dossier, arsenal board, status board, terminal and dividers are self-hosted SVGs in [assets/](assets/).
 
-The Hunter System game is a self-contained HTML/CSS/JavaScript app in [`game/`](game/). To publish it, open **Settings → Pages**, set **Source** to **GitHub Actions**, then merge the game workflow to `main` or run **Deploy Hunter System Game** manually. The deployment workflow uploads only `game/`, so the README and existing profile assets are not used as the Pages site root.
+The Hunter System game is a self-contained HTML/CSS/JavaScript app in [`game/`](game/). To publish it, open **Settings → Pages**, set **Source** to **GitHub Actions**, then run **Deploy Hunter System Game** manually. The deployment workflow uploads only `game/`, so the README and existing profile assets are not used as the Pages site root.
 
 > The 3D graph appears after its workflow has run at least once. You can trigger it manually from the Actions tab.
 

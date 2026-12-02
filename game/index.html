@@ -13,24 +13,20 @@
   <main class="shell">
     <header class="topbar">
       <a class="wordmark" href="#top" aria-label="Hunter System home"><span class="mark">V</span><span>VENOM<span class="muted">.SYSTEM</span></span></a>
-      <div class="top-meta"><span class="live-dot"></span><span>SYSTEM ONLINE</span><span class="version">BUILD 01.01</span></div>
+      <div class="top-meta"><span class="live-dot"></span><span>SYSTEM ONLINE</span></div>
     </header>
 
     <section class="hero panel" id="top">
       <div class="hero-copy">
-        <p class="eyebrow">PLAYER REGISTRATION // 000001</p>
+        <p class="eyebrow">SHADOW ATLAS / HUNTER RPG</p>
         <h1>THE HUNTER<br><span>SYSTEM</span></h1>
-        <p class="hero-sub">A developer's progression protocol. Accept quests, sharpen your attributes and enter the dungeon.</p>
+        <p class="hero-sub">Train through developer quests, choose your build and challenge the Null Warden.</p>
         <div class="hero-actions">
           <button class="btn btn-primary" data-tab="quests">VIEW QUESTS <span aria-hidden="true">↗</span></button>
           <button class="btn btn-ghost" data-tab="dungeon">ENTER DUNGEON</button>
         </div>
       </div>
-      <div class="hero-orb" aria-hidden="true">
-        <div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div>
-        <div class="orb-core"><span>V</span></div>
-        <span class="orb-label label-top">MANA CORE</span><span class="orb-label label-bottom">AWAKENED</span>
-      </div>
+      <div class="atlas-art" aria-hidden="true"></div>
       <div class="hero-foot"><span>CLASS <b>BACKEND ARCHITECT</b></span><span>SERVER <b>LOCAL CLIENT</b></span><span>MODE <b>SOLO</b></span></div>
     </section>
 
@@ -54,7 +50,7 @@
     </section>
 
     <nav class="tabs panel" aria-label="Game sections">
-      <button class="tab active" data-tab="overview">SYSTEM</button>
+      <button class="tab active" aria-current="page" data-tab="overview">SYSTEM</button>
       <button class="tab" data-tab="quests">QUEST LOG <span id="questTabCount">05</span></button>
       <button class="tab" data-tab="dungeon">DUNGEON</button>
       <button class="tab" data-tab="inventory">INVENTORY</button>
@@ -82,7 +78,7 @@
 
     <section class="tab-view" id="tab-quests" hidden>
       <article class="panel">
-        <div class="section-head"><div><p class="eyebrow">06 // MISSION CONTROL</p><h2>QUEST BOARD</h2></div><span class="tag">5 AVAILABLE</span></div>
+        <div class="section-head"><div><p class="eyebrow">06 // MISSION CONTROL</p><h2>QUEST BOARD</h2></div><span class="tag" id="questAvailability">5 AVAILABLE</span></div>
         <p class="body-copy">These are self-reported training missions, not verified GitHub activity. Complete a real-world task, then claim its in-game reward.</p>
         <div id="questBoard" class="quest-board"></div>
       </article>
