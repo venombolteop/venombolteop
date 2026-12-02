@@ -13,72 +13,52 @@
   <main class="shell">
     <header class="topbar">
       <a class="wordmark" href="#top" aria-label="Hunter System home"><span class="mark">V</span><span>VENOM<span class="muted">.SYSTEM</span></span></a>
-      <div class="top-meta"><span class="live-dot"></span><span>SYSTEM ONLINE</span></div>
+      <a class="profile-link" href="https://github.com/venombolteop">GitHub profile ↗</a>
     </header>
 
     <section class="hero panel" id="top">
       <div class="hero-copy">
-        <p class="eyebrow">SHADOW ATLAS / HUNTER RPG</p>
-        <h1>THE HUNTER<br><span>SYSTEM</span></h1>
-        <p class="hero-sub">Train through developer quests, choose your build and challenge the Null Warden.</p>
+        <p class="eyebrow">VENOM / BROWSER RPG</p>
+        <h1>Hunter<br><em>System.</em></h1>
+        <p class="hero-sub">Beyond the gate waits the Null Warden. Claim quests, shape your hunter and break its guard.</p>
         <div class="hero-actions">
-          <button class="btn btn-primary" data-tab="quests">VIEW QUESTS <span aria-hidden="true">↗</span></button>
-          <button class="btn btn-ghost" data-tab="dungeon">ENTER DUNGEON</button>
+          <button class="btn btn-primary" data-tab="dungeon">Play 3D dungeon <span aria-hidden="true">↗</span></button>
+          <button class="btn btn-ghost" data-tab="quests">Quest board</button>
         </div>
       </div>
-      <div class="atlas-art" aria-hidden="true"></div>
-      <div class="hero-foot"><span>CLASS <b>BACKEND ARCHITECT</b></span><span>SERVER <b>LOCAL CLIENT</b></span><span>MODE <b>SOLO</b></span></div>
-    </section>
-
-    <section class="player-grid">
-      <article class="panel player-panel">
-        <div class="section-head"><div><p class="eyebrow">01 // PLAYER STATUS</p><h2>HUNTER DOSSIER</h2></div><span class="status-chip"><i></i> ACTIVE</span></div>
-        <div class="identity">
-          <div class="avatar"><span>V</span><small>NO. 001</small></div>
-          <div class="identity-copy"><p class="eyebrow">REGISTERED HUNTER</p><h3>VENOM</h3><p>SHADOW CLASS // DEVELOPER</p><div class="rank-line"><span id="rankBadge" class="rank-badge">E</span><span id="rankName">E-RANK HUNTER</span></div></div>
-        </div>
-        <div class="level-row"><span>LEVEL <b id="levelValue">01</b></span><span><b id="xpValue">0</b> / <b id="xpGoal">100</b> XP</span></div>
-        <div class="xp-track"><div id="xpBar" class="xp-fill"></div></div>
-        <div class="player-numbers"><div><span>GOLD</span><b id="goldValue">100</b></div><div><span>STAT POINTS</span><b id="pointsValue">0</b></div><div><span>QUESTS CLEARED</span><b id="questValue">0</b></div></div>
-      </article>
-
-      <article class="panel attributes-panel">
-        <div class="section-head"><div><p class="eyebrow">02 // CHARACTER BUILD</p><h2>ATTRIBUTES</h2></div><span class="micro-label">ALLOCATE POINTS</span></div>
-        <div id="attributeList" class="attribute-list"></div>
-        <p class="hint">Earn attribute points by leveling up. Choose a build that fits your play style.</p>
-      </article>
+      <div class="gate-art" aria-hidden="true"></div>
     </section>
 
     <nav class="tabs panel" aria-label="Game sections">
-      <button class="tab active" aria-current="page" data-tab="overview">SYSTEM</button>
-      <button class="tab" data-tab="quests">QUEST LOG <span id="questTabCount">05</span></button>
-      <button class="tab" data-tab="dungeon">DUNGEON</button>
-      <button class="tab" data-tab="inventory">INVENTORY</button>
+      <button class="tab active" aria-current="page" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="quests">Quests <span id="questTabCount">05</span></button>
+      <button class="tab" data-tab="dungeon">Dungeon</button>
+      <button class="tab" data-tab="inventory">Inventory</button>
     </nav>
 
     <section class="tab-view active" id="tab-overview">
       <div class="overview-grid">
         <article class="panel">
-          <div class="section-head"><div><p class="eyebrow">03 // ACTIVE DIRECTIVE</p><h2>QUEST PROTOCOL</h2></div><span class="tag">SELF-REPORTED</span></div>
+          <div class="section-head"><div><p class="eyebrow">ACTIVE DIRECTIVE</p><h2>QUEST PROTOCOL</h2></div><span class="tag">SELF-REPORTED</span></div>
           <p class="body-copy">Small actions compound. Complete the missions below to earn system XP. Quest rewards are saved in this browser only.</p>
           <div id="overviewQuests" class="mini-quests"></div>
           <button class="text-btn" data-tab="quests">OPEN FULL QUEST LOG →</button>
         </article>
         <article class="panel">
-          <div class="section-head"><div><p class="eyebrow">04 // SHADOW ARCHIVE</p><h2>YOUR LEGION</h2></div><span class="tag">SUMMONED UNITS</span></div>
+          <div class="section-head"><div><p class="eyebrow">SHADOW ARCHIVE</p><h2>YOUR LEGION</h2></div><span class="tag">SUMMONED UNITS</span></div>
           <div id="overviewShadows" class="shadow-list"></div>
           <p class="hint">Defeat dungeon bosses to recruit shadow soldiers.</p>
         </article>
       </div>
       <article class="panel milestone-panel">
-        <div class="section-head"><div><p class="eyebrow">05 // RANK PROGRESSION</p><h2>HUNTER ASSOCIATION</h2></div><span class="micro-label">TOTAL XP <b id="totalXp">0</b></span></div>
+        <div class="section-head"><div><p class="eyebrow">RANK PROGRESSION</p><h2>HUNTER ASSOCIATION</h2></div><span class="micro-label">TOTAL XP <b id="totalXp">0</b></span></div>
         <div id="rankTrack" class="rank-track"></div>
       </article>
     </section>
 
     <section class="tab-view" id="tab-quests" hidden>
       <article class="panel">
-        <div class="section-head"><div><p class="eyebrow">06 // MISSION CONTROL</p><h2>QUEST BOARD</h2></div><span class="tag" id="questAvailability">5 AVAILABLE</span></div>
+        <div class="section-head"><div><p class="eyebrow">MISSION CONTROL</p><h2>QUEST BOARD</h2></div><span class="tag" id="questAvailability">5 AVAILABLE</span></div>
         <p class="body-copy">These are self-reported training missions, not verified GitHub activity. Complete a real-world task, then claim its in-game reward.</p>
         <div id="questBoard" class="quest-board"></div>
       </article>
@@ -86,7 +66,22 @@
 
     <section class="tab-view" id="tab-dungeon" hidden>
       <article class="panel dungeon-panel">
-        <div class="section-head"><div><p class="eyebrow">07 // GATE DETECTED</p><h2>THE ABYSSAL DUNGEON</h2></div><span id="dungeonStatus" class="status-chip"><i></i> GATE OPEN</span></div>
+        <div class="section-head"><div><p class="eyebrow">GATE DETECTED</p><h2>THE ABYSSAL DUNGEON</h2></div><span id="dungeonStatus" class="status-chip"><i></i> GATE OPEN</span></div>
+        <div class="mode-switch" aria-label="Combat mode">
+          <button id="realMode" aria-pressed="true">Real-time 3D</button>
+          <button id="classicMode" aria-pressed="false">Turn-based</button>
+        </div>
+        <div id="arena" data-mode="ready">
+          <canvas tabindex="0" aria-label="3D dungeon arena. Move with WASD, strike with J, cast with K and dodge with Space."></canvas>
+          <div class="arena-hud"><label>Hunter <span data-vital="hunter"></span><progress data-health="hunter" value="1" max="1"></progress></label>
+            <div class="arena-tools"><button type="button" data-pause disabled>Pause</button><button type="button" data-sound aria-pressed="false">Sound off</button><button type="button" data-expand>Expand</button></div><label>Null Warden <span data-vital="warden"></span><progress data-health="warden" value="1" max="1"></progress></label></div>
+          <div class="arena-overlay"><p class="eyebrow">THE ABYSSAL DUNGEON</p><h3 class="arena-title">The Null Warden</h3><button class="btn btn-primary" data-begin>Start encounter</button></div>
+          <div class="arena-input" hidden><div class="arena-stick" aria-label="Movement joystick"><i></i></div>
+            <div class="arena-buttons"><button data-action="bolt">Rift bolt</button><button data-action="dodge">Dodge</button><button data-action="strike">Strike</button></div></div>
+        </div>
+        <p class="arena-message" aria-live="polite"></p>
+        <p class="arena-help">WASD or arrows to move · J to strike · K for rift bolt · Space to dodge · Esc to pause. On touchscreens, use the joystick and action buttons.</p>
+        <div id="tactical" hidden>
         <div class="dungeon-scene">
           <div class="gate-rings"><div></div><div></div><div></div><span>GATE<br>01</span></div>
           <div class="boss-info"><p class="eyebrow">DUNGEON BOSS // ELITE</p><h3 id="bossName">THE NULL WARDEN</h3><p>A guardian forged from corrupted code. Prepare your build before engaging.</p><div class="boss-hp-label"><span>BOSS HP</span><b id="bossHpText">180 / 180</b></div><div class="hp-track"><div id="bossHpBar" class="hp-fill"></div></div></div>
@@ -102,18 +97,38 @@
         </div>
         <div class="battle-log" id="battleLog" aria-live="polite"><p><span>SYSTEM</span> Gate is stable. Enter when ready.</p></div>
         <div class="dungeon-footer"><button id="startDungeonBtn" class="text-btn">INITIALIZE ENCOUNTER →</button><span id="dungeonReward">CLEAR REWARD: 150 XP · 80 GOLD · SHADOW UNIT</span></div>
+        </div>
       </article>
     </section>
 
     <section class="tab-view" id="tab-inventory" hidden>
       <article class="panel">
-        <div class="section-head"><div><p class="eyebrow">08 // ITEM STORAGE</p><h2>INVENTORY</h2></div><span class="tag">LOCAL SAVE</span></div>
+        <div class="section-head"><div><p class="eyebrow">ITEM STORAGE</p><h2>INVENTORY</h2></div><span class="tag">LOCAL SAVE</span></div>
         <div id="inventoryGrid" class="inventory-grid"></div>
       </article>
     </section>
 
+    <section class="player-grid">
+      <article class="panel player-panel">
+        <div class="section-head"><div><p class="eyebrow">PLAYER STATUS</p><h2>HUNTER DOSSIER</h2></div><span class="status-chip"><i></i> ACTIVE</span></div>
+        <div class="identity">
+          <div class="avatar"><span>V</span><small>NO. 001</small></div>
+          <div class="identity-copy"><p class="eyebrow">REGISTERED HUNTER</p><h3>VENOM</h3><p>SHADOW CLASS // DEVELOPER</p><div class="rank-line"><span id="rankBadge" class="rank-badge">E</span><span id="rankName">E-RANK HUNTER</span></div></div>
+        </div>
+        <div class="level-row"><span>LEVEL <b id="levelValue">01</b></span><span><b id="xpValue">0</b> / <b id="xpGoal">100</b> XP</span></div>
+        <div class="xp-track"><div id="xpBar" class="xp-fill"></div></div>
+        <div class="player-numbers"><div><span>GOLD</span><b id="goldValue">100</b></div><div><span>STAT POINTS</span><b id="pointsValue">0</b></div><div><span>QUESTS CLEARED</span><b id="questValue">0</b></div></div>
+      </article>
+
+      <article class="panel attributes-panel">
+        <div class="section-head"><div><p class="eyebrow">CHARACTER BUILD</p><h2>ATTRIBUTES</h2></div><span class="micro-label">ALLOCATE POINTS</span></div>
+        <div id="attributeList" class="attribute-list"></div>
+        <p class="hint">Earn attribute points by leveling up. Choose a build that fits your play style.</p>
+      </article>
+    </section>
+
     <footer class="footer">
-      <span>VENOM // HUNTER SYSTEM</span><span>NO ACCOUNT · NO SERVER · LOCAL SAVE</span>
+      <span>VENOM / HUNTER SYSTEM</span><span>NO ACCOUNT · NO SERVER · LOCAL SAVE</span>
       <div class="footer-actions"><button id="saveBtn" class="text-btn">SAVE GAME</button><button id="resetBtn" class="text-btn danger">RESET PROGRESS</button><a href="https://github.com/venombolteop/venombolteop" target="_blank" rel="noopener">RETURN TO PROFILE ↗</a></div>
       <p>Fan-made RPG interface concept. Progress is stored in this browser using localStorage.</p>
     </footer>

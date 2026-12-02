@@ -209,6 +209,7 @@ document.addEventListener("click",event=>{
     const name = tab.dataset.tab;
     const view = $("tab-" + name);
     if (!view) return;
+    if (name !== "dungeon") liveArena?.pause();
     document.querySelectorAll(".tab").forEach(button => {
       const selected = button.dataset.tab === name;
       button.classList.toggle("active", selected);
@@ -237,6 +238,69 @@ $("potionBtn").addEventListener("click",usePotion);
 $("saveBtn").addEventListener("click",()=>save(false));
 $("resetBtn").addEventListener("click",()=>{
   if(!confirm("Reset all Hunter System progress stored in this browser? This cannot be undone."))return;
+  liveArena?.leave();
   state=clone(defaults);save(true);$("battleLog").innerHTML="<p><span>SYSTEM</span> Save data cleared. New hunter initialized.</p>";render();toast("SYSTEM RESET COMPLETE");
 });
+let liveArena;
+let loadingArena = false;
+const arenaRoot = $("arena");
+const entryButton = arenaRoot.querySelector("[data-begin]");
+const arenaMessage = document.querySelector(".arena-message");
+function chooseCombat(live) {
+  liveArena?.leave();
+  arenaRoot.hidden = !live;
+  $("tactical").hidden = live;
+  arenaMessage.hidden = !live;
+  document.querySelector(".arena-help").hidden = !live;
+  $("realMode").setAttribute("aria-pressed", String(live));
+  $("classicMode").setAttribute("aria-pressed", String(!live));
+}
+$("realMode").addEventListener("click", () => chooseCombat(true));
+$("classicMode").addEventListener("click", () => chooseCombat(false));
+entryButton.addEventListener("click", async () => {
+  if (liveArena || loadingArena) return;
+  loadingArena = true;
+  entryButton.disabled = true;
+  entryButton.textContent = "Opening gate…";
+  try {
+    const {mountArena} = await import("./arena/combat.js");
+    liveArena = mountArena(arenaRoot, {
+      start: startDungeon,
+      read: () => ({...state.stats,hp:state.hp,maxHp:state.maxHp,...state.dungeon}),
+      hitBoss(damage) {
+        if (!state.dungeon.active) return false;
+        state.dungeon.bossHp = Math.max(0, state.dungeon.bossHp - damage);
+        state.dungeon.turn++;
+        if (!state.dungeon.bossHp) winDungeon();
+        save(true); render();
+        return true;
+      },
+      hitHunter(damage) {
+        state.hp = Math.max(0, state.hp - Math.max(3, damage - Math.floor(state.stats.vit / 3)));
+        const survived = state.hp > 0;
+        if (!survived) {
+          state.dungeon.active = false;
+          state.dungeon.bossHp = state.dungeon.bossMaxHp;
+          state.hp = Math.ceil(state.maxHp * .35);
+        }
+        save(true); render();
+        return survived;
+      }
+    });
+    if (!arenaRoot.hidden && !$("tab-dungeon").hidden && !document.hidden) liveArena.start();
+    else liveArena.leave();
+  } catch (error) {
+    console.error("Arena initialization failed", error);
+    arenaMessage.textContent = "3D graphics could not start. Try again or select Turn-based to continue.";
+    entryButton.textContent = "Retry 3D arena";
+  } finally {
+    entryButton.disabled = false;
+    loadingArena = false;
+  }
+});
 render();
+
+if (location.hash === "#dungeon") {
+  document.querySelector(".tab[data-tab=dungeon]").click();
+  $("tab-dungeon").scrollIntoView({block:"start"});
+}

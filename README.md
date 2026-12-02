@@ -1,64 +1,77 @@
-<img src="game/shadow-atlas.svg" width="100%" alt="VENOM • Shadow Atlas • Backend systems and media infrastructure">
+<a href="https://venombolteop.github.io/venombolteop/#dungeon"><picture>
+  <source media="(max-width: 600px)" srcset="assets/venom-cover-mobile.webp">
+  <img src="assets/venom-cover.webp" width="100%" alt="VENOM — backend engineer. A lone engineer faces the fractured gate. Play Hunter System.">
+</picture></a>
 
-# VENOM · Backend engineer
+**[Enter the dungeon ↗](https://venombolteop.github.io/venombolteop/#dungeon)**　 /　 [Selected work](#selected-work)　 /　 [Fork this profile](https://github.com/venombolteop/venombolteop/fork)
 
-I build Telegram music bots, media APIs and the VPS infrastructure that keeps them running. My current focus is playback reliability, proxy routing and deployment automation.
+I’m **Venom**. I build Telegram music bots, the media APIs behind them and the VPS infrastructure they run on. I’m currently working on reliable playback and proxy routing.
 
-**[Play Hunter System ↗](https://venombolteop.github.io/venombolteop/)**　·　[Explore VenomMusic](https://github.com/venombolteop/VenomMusic)　·　[Fork this profile](https://github.com/venombolteop/venombolteop/fork)
+## Selected work
 
-## Field guide
+<a href="https://github.com/venombolteop/VenomMusic"><img src="assets/playback.svg" width="100%" alt="VenomMusic — Telegram playback console. Explore the source."></a>
 
-| Project | Inside |
-| --- | --- |
-| [Hunter System](https://venombolteop.github.io/venombolteop/) | A browser RPG. Claim developer quests, build your attributes and fight the Null Warden. Your hunter carries over between visits on the same browser. |
-| [VenomMusic](https://github.com/venombolteop/VenomMusic) | A Telegram music bot with in-chat playback controls and interactive song panels. |
-| Venom Media API · private | Media search and streaming services behind my bots. |
-| [Repository archive](https://github.com/venombolteop?tab=repositories) | More experiments in backend engineering and infrastructure. |
+**[VenomMusic ↗](https://github.com/venombolteop/VenomMusic)** brings music to Telegram voice chats with playback controls and interactive song panels. My private **Venom Media API** handles media search and streaming.
 
-### Make it yours
+**[Hunter System ↗](https://venombolteop.github.io/venombolteop/#dungeon)** is the playable part of this profile. Enter a real-time 3D arena, dodge the Null Warden’s ground strikes and chain sword hits with rift bolts. Five developer quests, stat upgrades and a turn-based combat mode share the same hunter. Your browser remembers your run.
 
-1. [Fork the repository](https://github.com/venombolteop/venombolteop/fork). For a profile README, name the public fork after your GitHub username.
-2. Edit the introduction, project and contact links in `README.md`. Replace the original account in badge URLs and set the play links to your own Pages address.
-3. Try the RPG locally with `python3 -m http.server 8000 --directory game`, then open [localhost:8000](http://localhost:8000). To publish it, select **GitHub Actions** under **Settings → Pages** and run **Deploy Hunter System Game**.
+[Browse all repositories](https://github.com/venombolteop?tab=repositories)　·　[Play the classic 2048 side quest](https://play2048.co/)
+
+## Contribution map
+
+<img src="profile-3d-contrib/profile-night-view.svg" width="100%" alt="A three-dimensional map of my GitHub contributions">
 
 <details>
-<summary><strong>Hunter dossier &amp; quest register</strong></summary>
+<summary><strong>Activity, languages &amp; contribution snake</strong></summary>
 
-<img src="assets/player-system.svg" width="100%" alt="Player status panel">
-<img src="assets/monarch-dossier.svg" width="100%" alt="Hunter identity card">
+<img src="https://visitor-badge.laobi.icu/badge?page_id=venombolteop.profile&left_color=090B16&right_color=167CB1&left_text=PROFILE+VIEWS" alt="Profile views"/>
+<img src="https://img.shields.io/badge/REPOSITORY%20VIEWS-0-167CB1?style=flat&logo=github&labelColor=090B16" alt="Repository views"/> <!-- VISITOR_COUNT_BADGE -->
+<img src="https://img.shields.io/github/followers/Venombolteop?style=flat&logo=github&label=FOLLOWERS&color=58C7FF&labelColor=090B16" alt="Followers"/>
+<img src="https://img.shields.io/github/stars/venombolteop?style=flat&logo=github&label=STARS&color=167CB1&labelColor=090B16" alt="Stars"/>
+<img src="https://img.shields.io/github/last-commit/venombolteop/venombolteop?style=flat&logo=githubactions&label=LAST%20UPDATE&color=58C7FF&labelColor=090B16" alt="Last update"/>
 
-I’m learning deployment patterns and server-side architecture. Ask me about VPS hosting, REST APIs, proxy networks or automation.
 
-| Quest | Objective |
-| --- | --- |
-| API Gate | Build and maintain reliable media services. |
-| Music Dungeon | Improve Telegram playback and chat controls. |
-| Open-source Raid | Review repositories, fix issues and ship improvements. |
 
-</details>
 
-## Guild network
 
-- [Telegram channel — @TomatoFist](https://t.me/TomatoFist)
-- [Telegram group — @Venom_chatting](https://t.me/Venom_chatting)
-- [Direct contact — @K_4ip](https://t.me/K_4ip)
+<img src="assets/status-board.svg" width="100%" alt="Hunter status dashboard"/>
 
-### Find the hunter
+<div align="center">
 
-[![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://facebook.com/venomowners)
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/Venom_owners)
-[![X](https://img.shields.io/badge/X-111111?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Tomatofist)
-[![Telegram](https://img.shields.io/badge/Telegram-229ED9?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/K_4ip)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ayush20912@gmail.com)
+<img src="https://github-readme-stats.shion.dev/api?username=Venombolteop&theme=transparent&hide_border=true&include_all_commits=true&count_private=true&show_icons=true&title_color=DCEEFF&icon_color=58C7FF&text_color=C7C9DA&bg_color=090B16" height="180" alt="GitHub statistics"/>
+<img src="https://github-readme-stats.shion.dev/api/top-langs/?username=Venombolteop&theme=transparent&hide_border=true&include_all_commits=true&count_private=true&layout=compact&title_color=DCEEFF&text_color=C7C9DA&bg_color=090B16" height="180" alt="Top languages"/>
+
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Venombolteop&theme=github_dark" width="100%" alt="Profile summary"/>
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Venombolteop&theme=github_dark" width="49%" alt="Profile stats"/>
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Venombolteop&theme=github_dark" width="49%" alt="Repository languages"/>
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Venombolteop&theme=github_dark" width="49%" alt="Most commit language"/>
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Venombolteop&theme=github_dark" width="49%" alt="Productive time"/>
+
+<img src="https://streak-stats.demolab.com/?user=Venombolteop&theme=transparent&hide_border=true&ring=58C7FF&fire=DCEEFF&currStreakLabel=DCEEFF&sideLabels=C7C9DA&dates=888BA5" width="100%" alt="GitHub streak"/>
+
+</div>
+
+
+
+
+### Generated metrics
+
+<img src="assets/metrics.svg" width="100%" alt="GitHub Metrics — generated by GitHub Actions"/>
 
 ---
 
-## Technology inventory
+<!--START_SECTION:snake-->
+<img src="https://raw.githubusercontent.com/venombolteop/venombolteop/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Animated dark-mode contribution snake"/>
+<!--END_SECTION:snake-->
 
-<img src="assets/arsenal-board.svg" width="100%" alt="Custom technology arsenal dashboard"/>
+</details>
+
+## Workshop
 
 <details>
-<summary><b>▸ FULL TECHNOLOGY INVENTORY — all tools and platforms</b></summary>
+<summary><strong>Tools &amp; platforms</strong></summary>
+
+<img src="assets/arsenal-board.svg" width="100%" alt="Technology inventory">
 
 **LANGUAGES & FRAMEWORKS**
 
@@ -97,62 +110,21 @@ I’m learning deployment patterns and server-side architecture. Ask me about VP
 ![Canva](https://img.shields.io/badge/Canva-090B16?style=for-the-badge&logo=canva&logoColor=58C7FF) ![Figma](https://img.shields.io/badge/Figma-090B16?style=for-the-badge&logo=figma&logoColor=58C7FF) ![Photoshop](https://img.shields.io/badge/Photoshop-090B16?style=for-the-badge&logo=adobephotoshop&logoColor=58C7FF) ![Illustrator](https://img.shields.io/badge/Illustrator-090B16?style=for-the-badge&logo=adobeillustrator&logoColor=58C7FF) ![Premiere Pro](https://img.shields.io/badge/Premiere_Pro-090B16?style=for-the-badge&logo=adobepremierepro&logoColor=58C7FF) ![Unreal Engine](https://img.shields.io/badge/Unreal_Engine-090B16?style=for-the-badge&logo=unrealengine&logoColor=58C7FF) ![Unity](https://img.shields.io/badge/Unity-090B16?style=for-the-badge&logo=unity&logoColor=58C7FF) ![Steam](https://img.shields.io/badge/Steam-090B16?style=for-the-badge&logo=steam&logoColor=58C7FF)
 
 </details>
-
----
-
-## GitHub activity
-
-<img src="https://visitor-badge.laobi.icu/badge?page_id=venombolteop.profile&left_color=090B16&right_color=167CB1&left_text=PROFILE+VIEWS" alt="Profile views"/>
-<img src="https://img.shields.io/badge/REPOSITORY%20VIEWS-0-167CB1?style=flat&logo=github&labelColor=090B16" alt="Repository views"/> <!-- VISITOR_COUNT_BADGE -->
-<img src="https://img.shields.io/github/followers/Venombolteop?style=flat&logo=github&label=FOLLOWERS&color=58C7FF&labelColor=090B16" alt="Followers"/>
-<img src="https://img.shields.io/github/stars/venombolteop?style=flat&logo=github&label=STARS&color=167CB1&labelColor=090B16" alt="Stars"/>
-<img src="https://img.shields.io/github/last-commit/venombolteop/venombolteop?style=flat&logo=githubactions&label=LAST%20UPDATE&color=58C7FF&labelColor=090B16" alt="Last update"/>
-
-
 <details>
-<summary><strong>Statistics, languages, streaks &amp; activity cards</strong></summary>
+<summary><strong>Hunter dossier &amp; quest register</strong></summary>
 
+<img src="assets/player-system.svg" width="100%" alt="Player status panel">
+<img src="assets/monarch-dossier.svg" width="100%" alt="Hunter identity card">
 
-<img src="assets/status-board.svg" width="100%" alt="Hunter status dashboard"/>
+I’m learning deployment patterns and server-side architecture. Ask me about VPS hosting, REST APIs, proxy networks or automation.
 
-<div align="center">
-
-<img src="https://github-readme-stats.shion.dev/api?username=Venombolteop&theme=transparent&hide_border=true&include_all_commits=true&count_private=true&show_icons=true&title_color=DCEEFF&icon_color=58C7FF&text_color=C7C9DA&bg_color=090B16" height="180" alt="GitHub statistics"/>
-<img src="https://github-readme-stats.shion.dev/api/top-langs/?username=Venombolteop&theme=transparent&hide_border=true&include_all_commits=true&count_private=true&layout=compact&title_color=DCEEFF&text_color=C7C9DA&bg_color=090B16" height="180" alt="Top languages"/>
-
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Venombolteop&theme=github_dark" width="100%" alt="Profile summary"/>
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Venombolteop&theme=github_dark" width="49%" alt="Profile stats"/>
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Venombolteop&theme=github_dark" width="49%" alt="Repository languages"/>
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Venombolteop&theme=github_dark" width="49%" alt="Most commit language"/>
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Venombolteop&theme=github_dark" width="49%" alt="Productive time"/>
-
-<img src="https://streak-stats.demolab.com/?user=Venombolteop&theme=transparent&hide_border=true&ring=58C7FF&fire=DCEEFF&currStreakLabel=DCEEFF&sideLabels=C7C9DA&dates=888BA5" width="100%" alt="GitHub streak"/>
-
-</div>
-
----
+| Quest | Objective |
+| --- | --- |
+| API Gate | Build and maintain reliable media services. |
+| Music Dungeon | Improve Telegram playback and chat controls. |
+| Open-source Raid | Review repositories, fix issues and ship improvements. |
 
 </details>
-
-### Generated metrics
-
-<img src="assets/metrics.svg" width="100%" alt="GitHub Metrics — generated by GitHub Actions"/>
-
----
-
-### Contribution landscape
-
-<img src="profile-3d-contrib/profile-night-view.svg" width="100%" alt="3D contribution graph"/>
-
----
-
-### Contribution snake
-
-<!--START_SECTION:snake-->
-<img src="https://raw.githubusercontent.com/venombolteop/venombolteop/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Animated dark-mode contribution snake"/>
-<!--END_SECTION:snake-->
-
----
 
 <details>
 <summary><strong>Guild tavern · terminal, developer joke &amp; quote</strong></summary>
@@ -181,37 +153,14 @@ I’m learning deployment patterns and server-side architecture. Ask me about VP
 
 </details>
 
-## Arcade
-
-<div align="center">
-
-**The System has selected you. Accept developer quests, earn XP, unlock Hunter ranks and defeat the dungeon boss.**
-
-[![Enter Hunter System](https://img.shields.io/badge/▶_ENTER_THE_DUNGEON-SOLO_LEVELING_RPG-167CB1?style=for-the-badge&labelColor=080E16)](https://venombolteop.github.io/venombolteop/)
-
-<sub>Browser-local save · No login · Turn-based combat · E-to-S rank progression</sub>
-
-</div>
-
 <details>
-<summary><b>▸ CLASSIC SIDE QUEST — 2048</b></summary>
+<summary><strong>Fork &amp; customize</strong></summary>
 
-The original quick-play game is preserved as a bonus arcade link: [Play 2048](https://play2048.co/).
+1. [Fork the repository](https://github.com/venombolteop/venombolteop/fork). For a profile README, name the public fork after your GitHub username.
+2. Edit the introduction, project and contact links in `README.md`. Replace the original account in badge URLs and set the play links to your own Pages address.
+3. Try the RPG locally with `python3 -m http.server 8000 --directory game`, then open [localhost:8000](http://localhost:8000). To publish it, select **GitHub Actions** under **Settings → Pages** and run **Deploy Hunter System Game**.
 
 </details>
-
----
-
-## Support
-
-<div align="center">
-
-[![PayPal](https://img.shields.io/badge/SUPPORT_ON_PAYPAL-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/pampavenom)
-
-</div>
-
----
-
 <details>
 <summary><b>⚙️ SYSTEM ARCHITECTURE — PROFILE AUTOMATION & SETUP</b></summary>
 
@@ -227,7 +176,7 @@ The repository traffic counter requires a fine-grained token with repository Adm
 
 The profile-view badge is provided by [visitor-badge.laobi.icu](https://visitor-badge.laobi.icu). External counters may be affected by caching and image requests.
 
-The hero, dossier, arsenal board, status board, terminal and dividers are self-hosted SVGs in [assets/](assets/).
+The dossier, arsenal board, status board, terminal and dividers are self-hosted SVGs in [assets/](assets/).
 
 The Hunter System game is a self-contained HTML/CSS/JavaScript app in [`game/`](game/). To publish it, open **Settings → Pages**, set **Source** to **GitHub Actions**, then run **Deploy Hunter System Game** manually. The deployment workflow uploads only `game/`, so the README and existing profile assets are not used as the Pages site root.
 
@@ -250,10 +199,27 @@ The token is stored as an encrypted GitHub secret and is never included in this 
 </details>
 </details>
 
-<div align="center">
+## Contact
 
-<img src="assets/section-rule.svg" width="100%" alt=""/>
+[Telegram](https://t.me/K_4ip)　·　[TomatoFist channel](https://t.me/TomatoFist)　·　[Email](mailto:ayush20912@gmail.com)　·　[Support my work](https://paypal.me/pampavenom)
 
-<sub>「 ARISE 」 — BUILT WITH PRODUCTION-READY CODE, BECAUSE I ALREADY OWN THE HOSTING.</sub>
+<details>
+<summary><strong>Community &amp; social links</strong></summary>
 
-</div>
+
+
+- [Telegram channel — @TomatoFist](https://t.me/TomatoFist)
+- [Telegram group — @Venom_chatting](https://t.me/Venom_chatting)
+- [Direct contact — @K_4ip](https://t.me/K_4ip)
+
+### Find the hunter
+
+[![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://facebook.com/venomowners)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/Venom_owners)
+[![X](https://img.shields.io/badge/X-111111?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Tomatofist)
+[![Telegram](https://img.shields.io/badge/Telegram-229ED9?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/K_4ip)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ayush20912@gmail.com)
+
+
+
+</details>
