@@ -27,6 +27,9 @@ function syncCampaign(){
       return '<button class="gate-card" data-gate="'+i+'" aria-pressed="'+(state.gate===i)+'" '+(!open||state.dungeon.active?'disabled':'')+'><img alt="" src="'+art(i)+'"><span><b>'+g.rank+' · '+g.place+'</b><small>'+status+'</small></span></button>';
     }).join("");
   }
+  $("raidRank").textContent=gate.rank+"-RANK  /  "+gate.boss.toUpperCase();
+  $("launchGate").textContent=state.dungeon.active?"Return to raid ↗":"Enter raid ↗";
+  $("gateName").closest("article").style.setProperty("--dispatch-art",'url("'+art(state.gate)+'")');
   $("briefing").textContent=gate.story;
   $("gateName").textContent=gate.place;
   $("bossName").textContent=gate.boss;
@@ -50,7 +53,12 @@ function syncCampaign(){
   $("forgeInfo").textContent=state.shards+" shards · blade +"+state.temper+" · "+(2+state.temper)+" shards per upgrade";
   $("forgeBtn").disabled=state.shards<2+state.temper;
   $("journal").innerHTML=GATES.map((g,i)=>state.clears[i]?'<p><b>'+g.place+'</b> · '+g.ending+'</p>':"").join("")||"Your first field report will appear after a gate clear.";
-  $("liveResources").textContent="HP "+state.hp+"/"+state.maxHp+" · MP "+state.mana+"/"+state.maxMana+" · XP "+state.xp+"/"+xpGoal()+" · "+state.gold+" G";
+  $("raidLifetime").textContent=state.totalXp.toLocaleString();
+  $("raidLevel").textContent="Level "+state.level+" · "+state.xp+" / "+xpGoal()+" EXP to next level";
+  $("raidMeter").max=xpGoal();$("raidMeter").value=state.xp;
+  $("resultMeter").max=xpGoal();$("resultMeter").value=state.xp;
+  $("resultExp").textContent=state.totalXp+" lifetime EXP · "+state.xp+" / "+xpGoal()+" towards level "+(state.level+1);
+  $("liveResources").textContent="Lv "+state.level+"   ·   "+state.totalXp+" EXP total   ·   "+state.mana+"/"+state.maxMana+" MP";
 }
 function pickGate(i){
   if(!GATES[i]||!accessible(i)||state.dungeon.active)return;
@@ -81,7 +89,7 @@ function supplyAction(key,buy){
   if($("satchel").open)renderSatchel();
 }
 function renderSatchel(){
-  $("purse").textContent=$("liveResources").textContent;
+  $("purse").textContent=$("liveResources").textContent+" · "+state.hp+"/"+state.maxHp+" HP · "+state.gold+" gold";
   $("supplies").innerHTML=supplyRows();
 }
 function openSatchel(){
@@ -99,6 +107,11 @@ function showPrologue(){
 }
 function wireCampaign(){
   $("readPrologue").onclick=showPrologue;
+  $("launchGate").onclick=()=>{
+    if($("arena").hidden)chooseCombat(true);
+    $("arena").scrollIntoView({block:"center"});
+    if($("arena").dataset.mode!=="playing")entryButton.click();
+  };
   document.addEventListener("click",e=>{
     const btn=e.target.closest("button");if(!btn)return;
     if(btn.hasAttribute("data-gate"))pickGate(Number(btn.dataset.gate));
@@ -126,8 +139,8 @@ function wireCampaign(){
   $("scoutBtn").onclick=beginSurvey;
   $("shadowBtn").onclick=()=>{
     const damage=spendEcho();if(!damage)return;
-    state.dungeon.bossHp=Math.max(0,state.dungeon.bossHp-damage);
-    if(!state.dungeon.bossHp)winDungeon();else enemyTurn();
+    damageBoss(damage);
+    if(state.dungeon.active)enemyTurn();
     save(true);render();
   };
   $("gateReturn").onclick=()=>{

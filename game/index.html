@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b12">
   <meta name="description" content="A browser-based Hunter System RPG. Complete quests, earn XP, rank up and clear dungeons.">
-  <title>VENOM // Hunter System</title>
+  <title>Veil Runner · VENOM Hunter System</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -18,8 +18,8 @@
 
     <section class="hero panel" id="top">
       <div class="hero-copy">
-        <p class="eyebrow">VENOM / BROWSER RPG</p>
-        <h1>Hunter<br><em>System.</em></h1>
+        <p class="eyebrow">VENOM / ACTION RPG</p>
+        <h1>Veil<br><em>Runner.</em></h1>
         <p class="hero-sub">Six gates have opened over the sleeping city. Take a field kit, follow the missing rescue crews and find the source of the midnight bells.</p>
         <div class="hero-actions">
           <button class="btn btn-primary" data-tab="dungeon">Choose a gate <span aria-hidden="true">↗</span></button>
@@ -69,9 +69,10 @@
     <section class="tab-view" id="tab-dungeon" hidden>
       <article class="panel dungeon-panel">
         <div class="section-head"><div><p class="eyebrow">GATE DETECTED</p><h2>Gate registry</h2></div><span id="dungeonStatus" class="status-chip"><i></i> GATE OPEN</span></div>
+        <section class="raid-exp" aria-label="Hunter experience"><div><span class="eyebrow">LIFETIME EXP</span><strong id="raidLifetime">0</strong></div><div><span id="raidLevel"></span><progress id="raidMeter" value="0" max="100"></progress></div></section>
+        <article class="dispatch raid-banner"><div><p class="eyebrow" id="raidRank"></p><h3 id="gateName"></h3><p id="briefing"></p><button class="btn btn-primary" id="launchGate">Enter raid ↗</button></div></article>
         <div id="gateMap" class="gate-map" aria-label="Select a dungeon"></div>
-        <article class="dispatch"><p class="eyebrow">FIELD DISPATCH</p><h3 id="gateName"></h3><p id="briefing"></p></article>
-        <article id="receipt" class="receipt" hidden aria-live="polite"><p class="eyebrow">RAID SETTLEMENT</p><h3 id="receiptTitle"></h3><progress max="1" value="1" aria-label="Level XP completed"></progress><p id="receiptStats"></p><p id="receiptBody"></p><button class="btn btn-primary" id="gateReturn">Choose the next gate</button></article>
+        <article id="receipt" class="receipt" hidden aria-live="polite"><p class="eyebrow">RAID SETTLEMENT</p><h3 id="receiptTitle"></h3><p id="resultExp"></p><progress id="resultMeter" value="0" max="100" aria-label="Towards next level"></progress><p id="receiptStats"></p><p id="receiptBody"></p><button class="btn btn-primary" id="gateReturn">Choose the next gate</button></article>
         <div class="raid-tools"><button class="btn" id="scoutBtn">Scout this gate</button><button class="btn" data-pack>Supplies</button><button class="text-btn" id="withdraw" hidden>Withdraw</button></div>
         <div class="mode-switch" aria-label="Combat mode">
           <button id="realMode" aria-pressed="true">Real-time 3D</button>
@@ -79,14 +80,14 @@
         </div>
         <div id="arena" data-mode="ready">
           <canvas tabindex="0" aria-label="3D dungeon arena. Move with WASD, strike with J, cast with K and dodge with Space."></canvas>
-          <div class="arena-hud"><label>Hunter <span data-vital="hunter"></span><progress data-health="hunter" value="1" max="1"></progress></label>
+          <div class="arena-hud"><label class="hunter-vital">Vesper <span data-vital="hunter"></span><progress data-health="hunter" value="1" max="1"></progress></label>
             <div class="arena-tools"><button type="button" data-pause disabled>Pause</button><button type="button" data-sound aria-pressed="false">Sound off</button><button type="button" data-expand>Expand</button></div><label><b id="enemyLabel">Bellkeeper</b> <span data-vital="warden"></span><progress data-health="warden" value="1" max="1"></progress></label></div>
-          <output id="liveResources" class="live-resources"></output><div class="arena-overlay"><p class="eyebrow">GATE ENCOUNTER</p><h3 class="arena-title">Bellkeeper</h3><button class="btn btn-primary" data-begin>Start encounter</button><button class="btn" id="nextGateLive" hidden>Gate registry</button></div>
+          <output id="liveResources" class="live-resources"></output><output id="impact" aria-hidden="true"></output><div class="arena-overlay"><p class="eyebrow">GATE ENCOUNTER</p><h3 class="arena-title">Bellkeeper</h3><p id="arenaReward" hidden></p><button class="btn btn-primary" data-begin>Start encounter</button><button class="btn" id="nextGateLive" hidden>Gate registry</button></div>
           <div class="arena-input" hidden><div class="arena-stick" aria-label="Movement joystick"><i></i></div>
-            <div class="arena-buttons"><button data-pack>Satchel</button><button data-action="echo">Echo</button><button data-action="bolt">Rift bolt</button><button data-action="dodge">Dodge</button><button data-action="strike">Strike</button></div></div>
+            <div class="arena-buttons"><button data-pack>Satchel</button><button data-action="echo">Echo</button><button data-action="bolt">Rift bolt</button><button data-action="dodge">Dodge</button><button data-action="strike">Slash</button></div></div>
         </div>
         <p class="arena-message" aria-live="polite"></p>
-        <p class="arena-help">WASD or arrows to move · J to strike · K for rift bolt (10 MP) · L to call your echo once per raid · Space to dodge · Esc to pause. On touchscreens, use the joystick and action buttons.</p>
+        <p class="arena-help">WASD or arrows to move · J to strike · K for rift bolt (10 MP) · L to call your echo once per raid · Space to dodge (evade at impact for a counter) · Esc to pause. On your phone, drag the stick and hold Slash to chain attacks.</p>
         <div id="tactical" hidden>
         <div class="dungeon-scene">
           <div class="gate-rings"><div></div><div></div><div></div><span>GATE<br>01</span></div>

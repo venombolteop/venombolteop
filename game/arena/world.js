@@ -66,15 +66,40 @@ export function fighter(scene,boss) {
   }
   part(rig,box,brass,[0,1.17,.18],[.115,.105,.045]);
   const head = joint(rig,0,2.05,0);
-  part(head,sphere,armor,[0,.055,0],[.225,.295,.223]);
-  for(const side of [-1,1]){
-    const cheek=part(head,gem,silver,[side*.148,-.035,.137],[.083,.152,.069]);
-    cheek.rotation.z=side*.25;
-  }
-  part(head,box,glow,[0,.09,.195],[.26,.04,.045]);
-  for(const side of [-1,1]) {
-    const horn=part(head,cone,boss?brass:iron,[side*.19,.3,0],[.07,boss?.68:.24,.08]);
-    horn.rotation.z=-side*.42;
+  let scarf;
+  if(boss){
+    part(head,sphere,armor,[0,.055,0],[.225,.295,.223]);
+    for(const side of [-1,1]){
+      const cheek=part(head,gem,silver,[side*.148,-.035,.137],[.083,.152,.069]);
+      cheek.rotation.z=side*.25;
+    }
+    part(head,box,glow,[0,.09,.195],[.26,.04,.045]);
+    for(const side of [-1,1]) {
+      const horn=part(head,cone,boss?brass:iron,[side*.19,.3,0],[.07,boss?.68:.24,.08]);
+      horn.rotation.z=-side*.42;
+    }
+  }else{
+    const skin=steel(0xb87558,0,.8),hair=steel(0xdce0ed,.14,.6);
+    const crimson=steel(0xcd3845,.08,.66);
+    part(head,sphere,skin,[0,.045,0],[.185,.235,.178]);
+    part(head,sphere,hair,[-.015,.155,-.033],[.205,.175,.19]);
+    for(const side of [-1,1]){
+      const eye=part(head,sphere,brass,[side*.08,.074,.154],[.041,.019,.015]);
+      eye.rotation.z=side*.1;
+      part(head,sphere,iron,[side*.08,.075,.168],[.013,.015,.005]);
+    }
+    for(let i=0;i<17;i++){
+      const angle=i/16*Math.PI*1.65+.50;
+      const fringe=part(head,cone,hair,[Math.sin(angle)*.163,.042+.04*Math.cos(angle),Math.cos(angle)*.145],[.079,.24+.14*(i/16),.075]);
+      fringe.rotation.z=Math.PI+Math.sin(angle)*.21;
+    }
+    part(rig,sphere,crimson,[0,1.915,0],[.255,.09,.185]);
+    scarf=joint(rig,-.13,1.9,-.15);
+    const ribbon=new T.Shape();
+    ribbon.moveTo(0,0);ribbon.bezierCurveTo(-.20,.06,-.32,.27,-.48,.17);
+    ribbon.lineTo(-.79,.10);ribbon.lineTo(-.55,.01);
+    ribbon.bezierCurveTo(-.33,.04,-.22,-.10,0,-.09);
+    part(scarf,new T.ExtrudeGeometry(ribbon,{depth:.015,bevelEnabled:false}),crimson,[0,0,0],[1,1,1]);
   }
   // Pleats widen towards a staggered hem, with an open front around the legs.
   const cloth=[], triangles=[], folds=16;
@@ -89,7 +114,7 @@ export function fighter(scene,boss) {
   }
   const clothMesh=new T.BufferGeometry();
   clothMesh.setAttribute("position",new T.Float32BufferAttribute(cloth,3));clothMesh.setIndex(triangles);clothMesh.computeVertexNormals();
-  const fabric=steel(boss?0x40282d:0x244447,.12,.8);fabric.side=T.DoubleSide;
+  const fabric=steel(boss?0x40282d:0x252746,.12,.8);fabric.side=T.DoubleSide;
   const cape=part(rig,clothMesh,fabric,[0,1.84,-.08],[1,1,1]);
   cape.rotation.x=.16;
   const legs=[], arms=[];
@@ -117,7 +142,7 @@ export function fighter(scene,boss) {
     }
     arms.push(arm);
   }
-  return {body,rig,legs,arms,cape,head};
+  return {body,rig,legs,arms,cape,head,scarf};
 }
 export function pose(f, time, speed, swing, dodge) {
   const cycle = time * 10;
@@ -128,29 +153,10 @@ export function pose(f, time, speed, swing, dodge) {
   f.rig.rotation.y=Math.sin(swing*Math.PI*2)*.50;
   f.rig.rotation.z=dodge*Math.PI*2;
   f.rig.position.y=.038*Math.sin(time*2.3)+Math.abs(Math.cos(cycle))*.06*speed;
+  if(f.scarf){f.scarf.rotation.y=-.75+.28*Math.sin(time*5);f.scarf.rotation.z=.13*Math.sin(time*4)+speed*.3}
   f.cape.rotation.x=.13+speed*.18+Math.sin(time*4)*.07;
 }
 
-function floorTexture() {
-  const c=document.createElement("canvas"); c.width=c.height=512;
-  const ctx=c.getContext("2d"), image=ctx.createImageData(512,512);
-  let seed=4531;
-  for(let y=0;y<512;y++) for(let x=0;x<512;x++) {
-    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-    const seam=x%128<2 || (y+(Math.floor(x/128)%2)*64)%128<2;
-    const v=seam?35:91+(seed>>>28)+8*Math.sin(.073*x+.02*y)+5*Math.cos(y*.1);
-    const i=4*(y*512+x);
-    image.data[i]=v*.85;image.data[i+1]=v;image.data[i+2]=v*.96;image.data[i+3]=255;
-  }
-  ctx.putImageData(image,0,0);
-  ctx.lineWidth=1;
-  for(let i=0;i<42;i++){
-    const x=(i*151)%512,y=(i*83)%512;
-    ctx.strokeStyle=i%2?"#78847e":"#384842";ctx.beginPath();ctx.moveTo(x,y);
-    ctx.lineTo(x+5,y+12);ctx.lineTo(x+12,y+16);ctx.lineTo(x+17,y+28);ctx.stroke();
-  }
-  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(4,4);return t;
-}
 function ring(parent,r,tube,mat,x,y,z) {
   const m=part(parent,new T.TorusGeometry(r,tube,6,80),mat,[x,y,z],[1,1,1]);return m;
 }
@@ -161,18 +167,20 @@ export function createWorld(canvas) {
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;
   const scene=new T.Scene();scene.fog=new T.FogExp2(0x24373a,.029);
   const camera=new T.PerspectiveCamera(44,1,.1,100);
-  const reflections=new T.TextureLoader().load(new URL("../gate.webp",import.meta.url).href);
+  const reflections=new T.TextureLoader().load(new URL("../cathedral.webp",import.meta.url).href);
   reflections.mapping=T.EquirectangularReflectionMapping;reflections.colorSpace=T.SRGBColorSpace;
   scene.environment=reflections;scene.environmentIntensity=1.15;
-  scene.add(new T.HemisphereLight(0xc0e8ea,0x796d64,1.4));
+  scene.add(new T.HemisphereLight(0xcad2ff,0x60556b,1.4));
   const key=new T.DirectionalLight(0xffcfaa,3.2);key.position.set(-7,14,6);key.castShadow=true;
   key.shadow.mapSize.set(1024,1024); Object.assign(key.shadow.camera,{left:-13,right:13,top:13,bottom:-13});
   key.shadow.normalBias=.025;scene.add(key);
   const rim=new T.DirectionalLight(0x78f6ec,3.3);rim.position.set(2,5,-9);scene.add(rim);
-  const texture=floorTexture();
-  const floor=part(scene,new T.CylinderGeometry(10.8,11.3,.8,64),new T.MeshStandardMaterial({map:texture,color:0x788888,metalness:.32,roughness:.57,bumpMap:texture,bumpScale:.065}),[0,-.42,0],[1,1,1]);
+  const texture=new T.TextureLoader().load(new URL("../moon-court.webp",import.meta.url).href);
+  texture.colorSpace=T.SRGBColorSpace;
+  texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  const floor=part(scene,new T.CylinderGeometry(10.8,11.3,.8,64),new T.MeshStandardMaterial({map:texture,color:0xffffff,metalness:.15,roughness:.76,bumpMap:texture,bumpScale:.065}),[0,-.42,0],[1,1,1]);
   floor.castShadow=false;
-  for(const r of [3.5,7.4,10.05,10.4]) ring(scene,r,.022,r>10?brass:iron,0,.008,0).rotation.x=Math.PI/2;
+  for(const r of [10.05,10.4]) ring(scene,r,.022,r>10?brass:iron,0,.008,0).rotation.x=Math.PI/2;
   for(let i=0;i<20;i++) {
     const a=i*Math.PI/10,x=Math.sin(a),z=Math.cos(a);
     const tick=part(scene,box,i%5?brass:cyan,[x*9.9,.006,z*9.9],[.065,.02,.36]);tick.rotation.y=a;
@@ -280,15 +288,39 @@ export function createWorld(canvas) {
     if(themed===tier)return;themed=tier;
     regalia.forEach((group,i)=>group.visible=i===tier);
     rim.color.set(color);ember.color.set(color);
-    floor.material.color.set(["#82938b","#a4c9da","#8d6856","#897989","#c6ab7c","#63586b"][tier]);
+    floor.material.color.set(["#ece4fa","#e7f4ff","#ffdbc6","#e7cffe","#fff1cc","#dacdef"][tier]);
     scene.fog.color.set(["#273b3e","#8297a7","#613a2a","#473752","#9a8464","#352638"][tier]);
     boss.body.scale.set(1.48+tier*.065,1.57+tier*.075,1.48+tier*.065);
     crystals.forEach((m,i)=>{m.visible=tier!==0 && (tier!==4||i%2===0);m.rotation.x=tier*.10;m.scale.x=tier===2?.8:.36});
     warning.material.color.set(color);dust.material.color.set(color);
   }
+  // A dodge leaves two fading impressions of the actual animated hunter.
+  const impressions=[0xa796ff,0x679aff].map(color=>{
+    const ghost=player.body.clone(true);
+    const material=new T.MeshBasicMaterial({color,transparent:true,opacity:0,depthWrite:false});
+    const joints=[];
+    ghost.traverse(node=>{
+      joints.push(node);
+      if(node.isMesh){node.material=material;node.castShadow=false;node.receiveShadow=false}
+    });
+    scene.add(ghost);ghost.visible=false;
+    return {ghost,material,joints,age:1};
+  });
+  const originals=[];player.body.traverse(node=>originals.push(node));
+  let impressionCount=0;
+  function afterimage(){
+    const frame=impressions[impressionCount++%impressions.length];
+    frame.joints.forEach((node,i)=>{
+      const source=originals[i];node.position.copy(source.position);node.quaternion.copy(source.quaternion);
+    });
+    frame.age=0;frame.ghost.visible=true;
+  }
   const warning=part(scene,new T.RingGeometry(.93,1,64),new T.MeshBasicMaterial({color:0xff593e,side:T.DoubleSide,transparent:true,opacity:.9,depthWrite:false}),[0,.045,0],[1,1,1]);
   warning.rotation.x=-Math.PI/2;
-  const slash=part(scene,new T.TorusGeometry(1.16,.065,5,30,2.96),cyan,[0,1,0],[1,1,1]);
+  const crescent=new T.Shape();
+  crescent.absarc(0,0,1.66,-1.45,1.45,false);
+  crescent.quadraticCurveTo(2.5,0,1.66*Math.cos(-1.45),1.66*Math.sin(-1.45));
+  const slash=part(scene,new T.ExtrudeGeometry(crescent,{depth:.018,bevelEnabled:false,curveSegments:32}),light(0xc4acff),[0,1,0],[1,1,1]);
   const spell=part(scene,gem,cyan,[0,1,0],[.28,.28,.62]);
   const shock=ring(scene,1,.05,ember,0,.07,0);shock.rotation.x=Math.PI/2;
   for(const fx of [slash,spell,shock,warning]){fx.visible=false;fx.castShadow=false}
@@ -306,6 +338,11 @@ export function createWorld(canvas) {
     }
   }
   function animate(t,dt){
+    for(const image of impressions){
+      if(!image.ghost.visible)continue;
+      image.age+=dt;image.material.opacity=Math.max(0,.37-image.age);
+      image.ghost.visible=image.age<.37;
+    }
     flames.forEach((f,i)=>{f.scale.y=.48+.08*Math.sin(t*4+i);f.rotation.y=t*.6+i});
     dust.position.y=.23*Math.sin(t*.40);gate.rotation.z=-.35+Math.sin(t*.22)*.06;
     shards.forEach((s,i)=>{s.rotation.y=t*.3+i;s.position.z=.4*Math.sin(t+i)});
@@ -313,5 +350,5 @@ export function createWorld(canvas) {
       s.life-=dt;s.v.y-=8*dt;s.mesh.position.addScaledVector(s.v,dt);s.mesh.visible=s.life>0;
     }
   }
-  return {configure,renderer,scene,camera,player,boss,warning,slash,spell,shock,burst,animate};
+  return {afterimage,configure,renderer,scene,camera,player,boss,warning,slash,spell,shock,burst,animate};
 }
